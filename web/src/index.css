@@ -1657,6 +1657,20 @@ html[data-theme="light"] .tone-conflict {
   border: 0 !important;
   background: transparent !important;
   width: auto !important;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.react-flow__node.dragging {
+  transition: none;
+}
+
+.react-flow__node.mindmap-node {
+  animation: mindmapIn 420ms ease;
+}
+
+@keyframes mindmapIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .react-flow__handle {
@@ -1769,39 +1783,36 @@ html[data-theme="light"] .tone-conflict {
   stroke-width: 2.2 !important;
 }
 
-/* Base Orbit Node (Glassmorphism & Depth) */
+/* Mindmap pill */
 .orbit {
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
+  box-sizing: border-box;
+  border-radius: 999px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 10px;
+  justify-content: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding: 0 14px;
   border: 1.5px solid var(--border);
-  background: radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--pane-high) 88%, transparent) 0%, color-mix(in srgb, var(--bg-lowest) 96%, transparent) 100%);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--pane-high) 92%, var(--bg-lowest));
   color: var(--text);
   position: relative;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.12);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
   cursor: pointer;
   user-select: none;
 }
 
 .orbit:hover {
-  transform: translateY(-2px) scale(1.05);
   border-color: var(--primary);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(173, 198, 255, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
   z-index: 10;
 }
 
 .orbit.is-selected {
-  transform: scale(1.06);
   border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px var(--canvas), 0 0 0 6px var(--primary), 0 10px 35px rgba(173, 198, 255, 0.5) !important;
+  box-shadow: 0 0 0 3px var(--canvas), 0 0 0 5px var(--primary) !important;
   z-index: 20;
 }
 
@@ -1820,45 +1831,14 @@ html[data-theme="light"] .tone-conflict {
   opacity: 0.9 !important;
 }
 
-/* Hub Node (Root Document / Celestial Core) */
 .orbit.is-hub {
-  width: 128px;
-  height: 128px;
-  border-width: 2px;
+  border-width: 1.5px;
   border-color: var(--primary);
-  background: radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--pane-highest) 95%, transparent) 0%, color-mix(in srgb, var(--bg-lowest) 98%, transparent) 100%);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent), 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 32px rgba(173, 198, 255, 0.25);
+  background: color-mix(in srgb, var(--primary) 14%, var(--pane-high));
 }
 
-.orbit.is-hub::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: 1px dashed color-mix(in srgb, var(--primary) 35%, transparent);
-  pointer-events: none;
-  animation: orbitRotate 35s linear infinite;
-}
-
-@keyframes orbitRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Cluster Node (Logical Category / Hex-Pill) */
 .orbit.is-cluster {
-  width: 108px;
-  height: 108px;
-  border-radius: 20px;
-  border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
-  background: radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--pane-high) 92%, transparent) 0%, color-mix(in srgb, var(--bg-lowest) 96%, transparent) 100%);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-}
-
-/* Law Chunk Node (Fine-grained Section) */
-.orbit.is-chunk {
-  width: 76px;
-  height: 76px;
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
 }
 
 /* Node Labels & Typography */
@@ -1875,129 +1855,95 @@ html[data-theme="light"] .tone-conflict {
 
 .orbit-label {
   font-family: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--text);
-  max-height: 3.8em;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  word-break: break-word;
+  flex: 1;
+  min-width: 0;
 }
 
 .orbit.is-hub .orbit-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.2;
-}
-
-.orbit.is-chunk .orbit-label {
-  font-size: 9.5px;
-  line-height: 1.15;
-}
-
-/* Modern Branch Toggle Button */
-.orbit-toggle {
-  position: absolute;
-  bottom: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--pane-highest);
-  color: var(--muted);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 13px;
   font-weight: 600;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 5;
 }
 
-.orbit-toggle:hover {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
-  transform: translateX(-50%) scale(1.2);
-  box-shadow: 0 0 12px rgba(173, 198, 255, 0.5);
+.orbit-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  flex: none;
+  margin-right: 2px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbit-chevron.is-open {
+  transform: rotate(45deg);
 }
 
 /* Professional Semantic Status Tones with Soft Ambient Glows */
 .orbit--covered {
-  border-color: rgba(16, 185, 129, 0.7);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(16, 185, 129, 0.22), inset 0 1px 2px rgba(16, 185, 129, 0.25);
+  border-color: rgba(16, 185, 129, 0.75);
+  background: color-mix(in srgb, #10b981 18%, var(--pane-high));
 }
 .orbit--covered:hover {
   border-color: #10b981;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 26px rgba(16, 185, 129, 0.42), inset 0 1px 2px rgba(16, 185, 129, 0.4);
 }
 
 .orbit--violation {
   border-color: rgba(239, 68, 68, 0.85);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 22px rgba(239, 68, 68, 0.3), inset 0 1px 2px rgba(239, 68, 68, 0.35);
+  background: color-mix(in srgb, #ef4444 18%, var(--pane-high));
 }
 .orbit--violation:hover {
   border-color: #ef4444;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(239, 68, 68, 0.52), inset 0 1px 2px rgba(239, 68, 68, 0.45);
 }
 
 .orbit--weak {
-  border-color: rgba(245, 158, 11, 0.8);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(245, 158, 11, 0.22), inset 0 1px 2px rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.85);
+  background: color-mix(in srgb, #f59e0b 18%, var(--pane-high));
 }
 .orbit--weak:hover {
   border-color: #f59e0b;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 25px rgba(245, 158, 11, 0.42);
 }
 
 .orbit--conflict {
-  border-color: rgba(187, 143, 206, 0.85);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 20px rgba(187, 143, 206, 0.28);
+  border-color: rgba(187, 143, 206, 0.9);
+  background: color-mix(in srgb, #bb8fce 18%, var(--pane-high));
 }
 .orbit--conflict:hover {
   border-color: #bb8fce;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(187, 143, 206, 0.48);
 }
 
 .orbit--missing {
-  border-color: rgba(255, 180, 171, 0.65);
+  border-color: rgba(255, 180, 171, 0.75);
+  background: color-mix(in srgb, #ffb4ab 14%, var(--pane-high));
   border-style: dashed;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 .orbit--missing:hover {
   border-color: var(--missing);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 180, 171, 0.35);
 }
 
 .orbit--na {
-  border-color: rgba(140, 144, 159, 0.35);
-  opacity: 0.72;
+  border-color: rgba(140, 144, 159, 0.4);
+  background: color-mix(in srgb, #8c909f 12%, var(--pane-high));
+  opacity: 0.78;
 }
 
 .orbit--extra {
   border-color: rgba(223, 116, 18, 0.85);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(223, 116, 18, 0.28);
+  background: color-mix(in srgb, #df7412 18%, var(--pane-high));
 }
 .orbit--extra:hover {
   border-color: var(--extra);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 26px rgba(223, 116, 18, 0.45);
 }
 
 .orbit--mapped {
   border-color: var(--mapped);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(173, 198, 255, 0.28);
+  background: color-mix(in srgb, var(--mapped) 16%, var(--pane-high));
 }
 
 .orbit--undetermined {
@@ -2009,44 +1955,22 @@ html[data-theme="light"] .tone-conflict {
    ========================================================================= */
 
 html[data-theme="light"] .orbit {
-  background: radial-gradient(circle at 35% 25%, #ffffff 0%, #e8ecf2 100%);
+  background: #f4f6f9;
   border-color: #b0b8c8;
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    0 4px 16px rgba(0, 0, 0, 0.06),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 html[data-theme="light"] .orbit:hover {
-  box-shadow:
-    0 6px 22px rgba(0, 0, 0, 0.12),
-    0 0 18px rgba(0, 90, 194, 0.18),
-    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 html[data-theme="light"] .orbit.is-hub {
-  background: radial-gradient(circle at 35% 25%, #ffffff 0%, #dde4f0 100%);
+  background: color-mix(in srgb, var(--primary) 10%, #ffffff);
   border-color: var(--primary);
-  box-shadow:
-    0 0 0 3px rgba(0, 90, 194, 0.12),
-    0 6px 24px rgba(0, 0, 0, 0.1),
-    0 0 20px rgba(0, 90, 194, 0.12);
-}
-
-html[data-theme="light"] .orbit.is-hub .orbit-label {
-  color: var(--text);
 }
 
 html[data-theme="light"] .orbit.is-cluster {
-  background: radial-gradient(circle at 35% 25%, #ffffff 0%, #e2e8f2 100%);
   border-color: color-mix(in srgb, var(--primary) 50%, #b0b8c8);
-  box-shadow:
-    0 3px 14px rgba(0, 0, 0, 0.08),
-    inset 0 1px 1px rgba(255, 255, 255, 0.85);
-}
-
-html[data-theme="light"] .orbit.is-hub::before {
-  border-color: rgba(0, 90, 194, 0.25);
 }
 
 html[data-theme="light"] .orbit-label {
@@ -2057,96 +1981,49 @@ html[data-theme="light"] .orbit-handle {
   border-color: #ffffff !important;
 }
 
-html[data-theme="light"] .orbit-toggle {
-  background: #ffffff;
-  border-color: #b0b8c8;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+html[data-theme="light"] .orbit-chevron {
+  border-color: #5c6570;
 }
 
 /* Status Tones — Light */
 html[data-theme="light"] .orbit--covered {
   border-color: #059669;
-  box-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.06),
-    0 0 14px rgba(4, 120, 87, 0.18),
-    inset 0 1px 2px rgba(16, 185, 129, 0.12);
-}
-html[data-theme="light"] .orbit--covered:hover {
-  box-shadow:
-    0 6px 22px rgba(0, 0, 0, 0.1),
-    0 0 22px rgba(4, 120, 87, 0.28),
-    inset 0 1px 2px rgba(16, 185, 129, 0.2);
+  background: color-mix(in srgb, #10b981 16%, #ffffff);
 }
 
 html[data-theme="light"] .orbit--weak {
   border-color: #d97706;
-  box-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.06),
-    0 0 14px rgba(217, 119, 6, 0.16),
-    inset 0 1px 2px rgba(245, 158, 11, 0.12);
-}
-html[data-theme="light"] .orbit--weak:hover {
-  box-shadow:
-    0 6px 22px rgba(0, 0, 0, 0.1),
-    0 0 22px rgba(217, 119, 6, 0.28);
+  background: color-mix(in srgb, #f59e0b 16%, #ffffff);
 }
 
 html[data-theme="light"] .orbit--missing {
   border-color: #dc2626;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-}
-html[data-theme="light"] .orbit--missing:hover {
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.1),
-    0 0 16px rgba(220, 38, 38, 0.22);
+  background: color-mix(in srgb, #ef4444 12%, #ffffff);
 }
 
 html[data-theme="light"] .orbit--violation {
   border-color: #dc2626;
-  box-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.06),
-    0 0 16px rgba(239, 68, 68, 0.2),
-    inset 0 1px 2px rgba(239, 68, 68, 0.15);
-}
-html[data-theme="light"] .orbit--violation:hover {
-  box-shadow:
-    0 6px 22px rgba(0, 0, 0, 0.1),
-    0 0 24px rgba(239, 68, 68, 0.35);
+  background: color-mix(in srgb, #ef4444 16%, #ffffff);
 }
 
 html[data-theme="light"] .orbit--conflict {
   border-color: #9333ea;
-  box-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.06),
-    0 0 14px rgba(147, 51, 234, 0.16);
-}
-html[data-theme="light"] .orbit--conflict:hover {
-  box-shadow:
-    0 6px 22px rgba(0, 0, 0, 0.1),
-    0 0 22px rgba(147, 51, 234, 0.3);
+  background: color-mix(in srgb, #9333ea 14%, #ffffff);
 }
 
 html[data-theme="light"] .orbit--extra {
   border-color: #c2410c;
-  box-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.06),
-    0 0 14px rgba(194, 65, 12, 0.16);
-}
-html[data-theme="light"] .orbit--extra:hover {
-  box-shadow:
-    0 6px 22px rgba(0, 0, 0, 0.1),
-    0 0 22px rgba(194, 65, 12, 0.3);
+  background: color-mix(in srgb, #c2410c 14%, #ffffff);
 }
 
 html[data-theme="light"] .orbit--mapped {
   border-color: var(--mapped);
-  box-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.06),
-    0 0 14px rgba(0, 90, 194, 0.16);
+  background: color-mix(in srgb, var(--mapped) 14%, #ffffff);
 }
 
 html[data-theme="light"] .orbit--na {
-  border-color: rgba(107, 115, 132, 0.35);
+  border-color: rgba(107, 115, 132, 0.45);
+  background: #eef1f5;
 }
 
 html[data-theme="light"] .orbit.is-selected {

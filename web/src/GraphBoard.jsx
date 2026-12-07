@@ -5,26 +5,19 @@ import {
   Background,
   Controls,
   Handle,
-  MarkerType,
   Position,
   ReactFlow,
   ReactFlowProvider,
   useReactFlow,
 } from "@xyflow/react";
 
-const SIZE = {
-  document: 128,
-  cluster: 108,
-  topic: 92,
-  section: 92,
-  law_chunk: 72,
-  entity: 72,
-  data: 64,
-  practice: 64,
-};
+const PILL_HEIGHT = 40;
 
-function sizeFor(kind) {
-  return SIZE[kind] || 92;
+function pillSize(label, hasChildren) {
+  const text = String(label || "");
+  const extra = hasChildren ? 22 : 0;
+  const width = Math.min(320, Math.max(132, Math.round(text.length * 7.5) + 28 + extra));
+  return { width, height: PILL_HEIGHT };
 }
 
 function childMap(edges) {
@@ -59,6 +52,20 @@ function hiddenIds(collapsed, edges) {
   return hidden;
 }
 
+function initialCollapsed(graph) {
+  const edges = graph?.edges || [];
+  const parents = parentMap(edges);
+  const children = childMap(edges);
+  const collapsed = new Set();
+  for (const node of graph?.nodes || []) {
+    const kids = children.get(node.id) || [];
+    if (kids.length > 0 && parents.has(node.id)) {
+      collapsed.add(node.id);
+    }
+  }
+  return collapsed;
+}
+
 function ancestorsOf(id, edges) {
   const parents = parentMap(edges);
   const chain = [];
@@ -78,32 +85,16 @@ function OrbitNode({ data }) {
     <div
       className={`orbit${sizeClass}${selectedClass} orbit--${status}`}
       title={data.label}
+      style={{ width: data.width, height: data.height }}
+      aria-expanded={data.hasChildren ? !data.collapsed : undefined}
     >
-      <Handle type="target" position={Position.Top} id="t-top" className="orbit-handle" />
-      <Handle type="source" position={Position.Bottom} id="s-bottom" className="orbit-handle" />
-
-      {data.hub ? (
-        <span className="orbit-kicker">ROOT</span>
-      ) : data.cluster ? (
-        <span className="orbit-kicker">GROUP</span>
-      ) : null}
+      <Handle type="target" position={Position.Left} id="t-left" className="orbit-handle" />
+      <Handle type="source" position={Position.Right} id="s-right" className="orbit-handle" />
 
       <span className="orbit-label">{data.label}</span>
 
       {data.hasChildren ? (
-        <button
-          className="orbit-toggle nodrag nopan"
-          type="button"
-          aria-expanded={!data.collapsed}
-          aria-label={data.collapsed ? "Expand children" : "Collapse children"}
-          onClick={(event) => {
-            event.stopPropagation();
-            data.onToggle();
-          }}
-          title={data.collapsed ? "Expand children" : "Collapse children"}
-        >
-          {data.collapsed ? "+" : "−"}
-        </button>
+        <span className={`orbit-chevron${data.collapsed ? "" : " is-open"}`} aria-hidden="true" />
       ) : null}
     </div>
   );
@@ -136,6 +127,31 @@ function FitSelected({ selectedId, panToken }) {
   return null;
 }
 
+function FitBranch({ nodeIds, token }) {
+  const { fitView, getNode } = useReactFlow();
+  useEffect(() => {
+    if (!token || !nodeIds?.length) {
+      return undefined;
+    }
+    let attempts = 0;
+    let timer = 0;
+    function tryFit() {
+      const found = nodeIds.map((id) => getNode(id)).filter(Boolean);
+      if (found.length === nodeIds.length || attempts >= 8) {
+        if (found.length) {
+          fitView({ nodes: found, padding: 0.35, duration: 450 });
+        }
+        return;
+      }
+      attempts += 1;
+      timer = window.setTimeout(tryFit, 40);
+    }
+    timer = window.setTimeout(tryFit, 40);
+    return () => window.clearTimeout(timer);
+  }, [token, nodeIds, fitView, getNode]);
+  return null;
+}
+
 function FitOnFullscreen({ isFullscreen }) {
   const { fitView } = useReactFlow();
   useEffect(() => {
@@ -147,7 +163,7 @@ function FitOnFullscreen({ isFullscreen }) {
   return null;
 }
 
-function treeLayout(graph, collapsed, onToggle, selectedId) {
+function treeLayout(graph, collapsed, selectedId) {
   const rawNodes = graph?.nodes || [];
   const rawEdges = graph?.edges || [];
   if (!rawNodes.length) {
@@ -162,11 +178,14 @@ function treeLayout(graph, collapsed, onToggle, selectedId) {
   const children = childMap(rawEdges);
 
   const dag = new dagre.graphlib.Graph();
-  dag.setGraph({ rankdir: "TB", nodesep: 36, ranksep: 84, marginx: 32, marginy: 32 });
+  dag.setGraph({ rankdir: "LR", nodesep: 28, ranksep: 96, marginx: 28, marginy: 28 });
   dag.setDefaultEdgeLabel(() => ({}));
+  const sizes = new Map();
   visible.forEach((node) => {
-    const size = sizeFor(node.kind);
-    dag.setNode(node.id, { width: size, height: size });
+    const kids = children.get(node.id) || [];
+    const size = pillSize(node.title || node.id, kids.length > 0);
+    sizes.set(node.id, size);
+    dag.setNode(node.id, size);
   });
   visibleEdges.forEach((edge) => {
     dag.setEdge(edge.source, edge.target);
@@ -175,47 +194,42 @@ function treeLayout(graph, collapsed, onToggle, selectedId) {
 
   const nodes = visible.map((node) => {
     const placed = dag.node(node.id);
-    const size = sizeFor(node.kind);
-  const hub = node.kind === "document" || node.extra?.role === "ideal_hub";
-  const kids = children.get(node.id) || [];
-  return {
-    id: node.id,
-    type: "orbit",
-    selected: node.id === selectedId,
-    position: { x: (placed?.x || 0) - size / 2, y: (placed?.y || 0) - size / 2 },
-    data: {
-      label: node.title || node.id,
-      status: node.status,
-      hub,
-      cluster: node.kind === "cluster" && !hub,
-      chunk: node.kind === "law_chunk",
-      entity: node.kind === "entity",
-      data: node.kind === "data",
-      practice: node.kind === "practice",
-      raw: node,
-      hasChildren: kids.length > 0,
-      collapsed: collapsed.has(node.id),
-      onToggle: () => onToggle(node.id),
-    },
-  };
+    const size = sizes.get(node.id);
+    const hub = node.kind === "document" || node.extra?.role === "ideal_hub";
+    const kids = children.get(node.id) || [];
+    return {
+      id: node.id,
+      type: "orbit",
+      className: "mindmap-node",
+      selected: node.id === selectedId,
+      position: { x: (placed?.x || 0) - size.width / 2, y: (placed?.y || 0) - size.height / 2 },
+      data: {
+        label: node.title || node.id,
+        width: size.width,
+        height: size.height,
+        status: node.status,
+        hub,
+        cluster: node.kind === "cluster" && !hub,
+        chunk: node.kind === "law_chunk",
+        entity: node.kind === "entity",
+        data: node.kind === "data",
+        practice: node.kind === "practice",
+        raw: node,
+        hasChildren: kids.length > 0,
+        collapsed: collapsed.has(node.id),
+      },
+    };
   });
   const edges = visibleEdges.map((edge) => ({
     id: `${edge.source}-${edge.target}-${edge.type}`,
     source: edge.source,
     target: edge.target,
-    sourceHandle: "s-bottom",
-    targetHandle: "t-top",
-    type: "smoothstep",
-    animated: edge.type === "governs" || edge.status === "active",
-    markerEnd: {
-      type: MarkerType.ArrowClosed,
-      width: 9,
-      height: 7,
-      color: "color-mix(in srgb, var(--border) 80%, white)",
-    },
+    sourceHandle: "s-right",
+    targetHandle: "t-left",
+    type: "default",
     style: {
-      stroke: "color-mix(in srgb, var(--border) 75%, transparent)",
-      strokeWidth: 1.5,
+      stroke: "color-mix(in srgb, var(--border) 75%, #9eb0c8)",
+      strokeWidth: 1.4,
     },
   }));
   return { nodes, edges };
@@ -236,13 +250,17 @@ export default function GraphBoard({
   onToggleGraphMode,
   hasJevData,
 }) {
-  const [collapsed, setCollapsed] = useState(() => new Set());
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const graphKey = (graph?.nodes || []).map((node) => node.id).join("|");
+  const [collapsed, setCollapsed] = useState(() => initialCollapsed(graph));
+  const [graphStamp, setGraphStamp] = useState(graphKey);
+  const [fit, setFit] = useState({ id: null, token: 0 });
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
-  useEffect(() => {
-    setCollapsed(new Set());
-  }, [graphKey]);
+  if (graphStamp !== graphKey) {
+    setGraphStamp(graphKey);
+    setCollapsed(initialCollapsed(graph));
+    setFit({ id: null, token: 0 });
+  }
 
   useEffect(() => {
     if (!isFullscreen) return;
@@ -283,12 +301,23 @@ export default function GraphBoard({
       }
       return next;
     });
+    setFit((current) => ({ id, token: current.token + 1 }));
   }
 
   const { nodes, edges } = useMemo(
-    () => treeLayout(graph, collapsed, onToggle, selectedId),
+    () => treeLayout(graph, collapsed, selectedId),
     [graph, collapsed, selectedId],
   );
+  const fitIds = useMemo(() => {
+    if (!fit.id || !graph?.edges) {
+      return [];
+    }
+    const parent = parentMap(graph.edges).get(fit.id);
+    const kids = childMap(graph.edges).get(fit.id) || [];
+    const hidden = hiddenIds(collapsed, graph.edges);
+    const visibleKids = kids.filter((kid) => !hidden.has(kid));
+    return [...new Set([parent, fit.id, ...visibleKids].filter(Boolean))];
+  }, [fit.id, collapsed, graph]);
   const empty = !graph?.nodes?.length;
   return (
     <section className={`board tone-${tone}${isFullscreen ? " is-fullscreen" : ""}`}>
@@ -353,11 +382,17 @@ export default function GraphBoard({
               zoomOnScroll={true}
               preventScrolling={true}
               panOnScroll={false}
-              onNodeClick={(_, node) => onSelect(node.data.raw)}
+              onNodeClick={(_, node) => {
+                onSelect(node.data.raw);
+                if (node.data.hasChildren) {
+                  onToggle(node.id);
+                }
+              }}
               nodesConnectable={false}
               proOptions={{ hideAttribution: true }}
             >
               <FitSelected selectedId={selectedId} panToken={panToken} />
+              <FitBranch nodeIds={fitIds} token={fit.token} />
               <FitOnFullscreen isFullscreen={isFullscreen} />
               <Background
                 variant="dots"
