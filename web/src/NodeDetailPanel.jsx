@@ -31,7 +31,7 @@ function Field({ label, children }) {
   );
 }
 
-export default function NodeDetailPanel({ selected, analysis, onClose }) {
+export default function NodeDetailPanel({ selected, analysis, onClose, graphMode }) {
   if (!selected) return null;
 
   const status = STATUS_META[selected.status] || STATUS_META.neutral;
@@ -97,10 +97,10 @@ export default function NodeDetailPanel({ selected, analysis, onClose }) {
               <span className="material-symbols-outlined">gavel</span>
               Obligation Analysis
             </h4>
-            {obligation.reason ? (
+            {(graphMode === "jev" ? obligation.jev_reason || obligation.reason : obligation.reason) ? (
               <div className="nd-obligation-reason">
                 <span className="nd-reason-label">Reasoning</span>
-                <p>{obligation.reason}</p>
+                <p>{graphMode === "jev" ? obligation.jev_reason || obligation.reason : obligation.reason}</p>
               </div>
             ) : null}
             {obligation.summary ? (

@@ -16,7 +16,6 @@ function pct(part, whole) {
 export default function Inspector({
   selected,
   chunks,
-  summary,
   analysis,
   analysisError,
   onClose,
@@ -29,9 +28,6 @@ export default function Inspector({
   const obligationPartial = analysis
     ? analysis.obligations.filter((row) => row.status === "partial").length
     : 0;
-  const topicCoverage = pct(summary.covered, summary.topics);
-  const sectionCoverage = pct(summary.sections - summary.extra, summary.sections);
-  const hitRate = pct(summary.covered + summary.weak, summary.topics);
   const obligationCoverage = pct(obligationCovered, obligationTotal);
   const obligationPartialRate = pct(obligationPartial, obligationTotal);
   const obligationGapRate = pct(analysis?.gaps?.length || 0, obligationTotal);
@@ -93,7 +89,7 @@ export default function Inspector({
                 <span className="value-kicker">REASONING ENGINE</span>
                 <p>
                   {selected.summary ||
-                    "Keyword overlay found a weak or missing match for this ideal topic."}
+                    "This ideal topic is weak or missing in the engine score."}
                 </p>
               </div>
             </div>
@@ -146,34 +142,20 @@ export default function Inspector({
           </div>
         ))}
 
-        <section>
-          <h3 className="inspector-section-title">
-            {analysis ? "Obligation match" : "Keyword overlay"}
-          </h3>
-          <div className="fidelity">
-            {analysis ? (
-              <>
-                <FidelityRow label="Covered" value={obligationCoverage} tone="primary" />
-                <FidelityRow label="Partial" value={obligationPartialRate} tone="primary" />
-                <FidelityRow
-                  label="Gaps"
-                  value={obligationGapRate}
-                  tone={obligationGapRate > 20 ? "error" : "primary"}
-                />
-              </>
-            ) : (
-              <>
-                <FidelityRow label="Topic coverage" value={topicCoverage} tone="primary" />
-                <FidelityRow label="Section mapping" value={sectionCoverage} tone="primary" />
-                <FidelityRow
-                  label="Hit rate (incl. partial)"
-                  value={hitRate}
-                  tone={hitRate < 80 ? "error" : "primary"}
-                />
-              </>
-            )}
-          </div>
-        </section>
+        {analysis ? (
+          <section>
+            <h3 className="inspector-section-title">Obligation match</h3>
+            <div className="fidelity">
+              <FidelityRow label="Covered" value={obligationCoverage} tone="primary" />
+              <FidelityRow label="Partial" value={obligationPartialRate} tone="primary" />
+              <FidelityRow
+                label="Gaps"
+                value={obligationGapRate}
+                tone={obligationGapRate > 20 ? "error" : "primary"}
+              />
+            </div>
+          </section>
+        ) : null}
       </div>
     </aside>
   );

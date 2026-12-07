@@ -1,103 +1,93 @@
 ---
 name: Dual classifier comparison
-overview: "Stop using matching.py and classify.py for duty status. Score each catalog duty with OpenAI’s Jev-style Decisions API on gpt-6-luna, and with a fine-tuned Qwen 2.5 3B. The Validation strip follows Jev. Qwen is the second opinion."
+overview: "Keep the existing Jev sidecar and replace only its noop callable with an OpenAI call. Score that against the matcher on a canvas. Do not rewrite the wiring or edit the paper."
 todos:
-  - id: comparison-model
-    content: Store Jev status on obligations[].status and Qwen status beside it. Gaps, penalties, and the strip follow Jev.
+  - id: key-env
+    content: Gitignore OPENAI_key.txt and load it into OPENAI_API_KEY for local runs and the API container, without writing the secret into compose or source
     status: completed
   - id: luna-client
-    content: Add an OpenAI gpt-6-luna decision client keyed from the environment, with a strict JSON fallback if the Decisions preview is closed
+    content: Replace only JevClient._noop_client with an OpenAI chat-completions callable. Keep classify_applicable_duty, the payload, JevError, jev_wire.jev, and _jev_block
     status: completed
   - id: wire-analyze
-    content: Remove collect_credits and classify_duty from analyze_document. Send each catalog duty plus the policy clauses to Jev.
+    content: Leave analyze_document, ObligationFinding, and the sidecar fields as they are. A JevError still returns an empty sidecar and does not change .status
     status: completed
-  - id: qwen-dataset
-    content: Build training pairs of one duty from the four acts plus policy clauses, labeled by a reviewed Jev decision. Keep the benchmark gold files as the held-out test.
+  - id: paper-accuracy
+    content: Score matcher vs Jev on the same gold cases and write a canvas with accuracy, macro-F1, and polarity inversion. Do not edit the paper or paper_table.tex
     status: completed
-  - id: qwen-train-serve
-    content: Fine-tune Qwen 2.5 3B offline on those pairs and call that Ollama model as the second status
-    status: in_progress
   - id: tests
-    content: Fake Jev and Qwen clients. Prove the strip uses the Jev status, and an out-of-set answer becomes undetermined.
+    content: Keep the four tests in test_jev.py. Point the fake at the callable slot _noop_client uses, and let a JevError reach _jev_block so jev_status stays empty
     status: completed
 isProject: false
 ---
 
-# Jev and Qwen classification
+# Jev versus the matcher
 
-The rules engine stops deciding covered, partial, missing, violation, conflict, and not applicable. [`matching.py`](compliance/src/compliance/matching.py) and [`classify.py`](compliance/src/compliance/classify.py) are no longer called from [`analyze_document`](compliance/src/compliance/service.py).
+The comparison is two ways of assigning a duty status. You write the paper later from the canvas. This work does not edit the paper, `paper_table.tex`, or `README1.md`.
 
-Two models judge the same question: does this policy meet this duty from the four acts?
-
-- **Jev** is the live score. OpenAI’s Decisions API picks from a fixed answer list and runs on `gpt-6-luna`. The key is `OPENAI_API_KEY` in the environment.
-- **Qwen 2.5 3B** is the second score, after it is fine-tuned. It is not the existing `qwen2.5:7b-instruct-q4_K_M` memo model.
-
-The Validation strip, gaps, and penalties read `obligations[].status`, and that field is Jev’s answer. Qwen is stored next to it so the two can be compared. The strip does not average them.
+- **Own matching** stays the product score. [`analyze_document`](compliance/src/compliance/service.py) still calls `collect_credits` and `classify_duty`. `obligations[].status` is that answer. The Validation strip, gaps, and penalties keep using it.
+- **Jev** is the comparison. The sidecar is already built. Do not rewrite it. The only gap is that [`JevClient._noop_client`](compliance/src/compliance/jev.py) returns "Jev unavailable" and never calls a model.
+- **Fine-tuned Qwen 2.5 3B** is described at the bottom. It is not a task. Do it only later, and only if we still want a third column after the canvas is in hand.
 
 ```mermaid
 flowchart TB
-  upload[Policy upload]
   clauses[Parsed clauses]
-  duties[Duties from DPDP SPDI CERT-In IT Act]
-  upload --> clauses
-  duties --> jev[Jev on gpt-6-luna]
+  duties[Catalog duties]
+  match[collect_credits plus classify_duty]
+  jev[Jev via OpenAI]
+  clauses --> match
+  duties --> match
   clauses --> jev
-  duties --> qwen[Fine-tuned Qwen2.5-3B]
-  clauses --> qwen
-  jev --> strip[Validation strip gaps penalties]
-  jev --> diff[Per-duty comparison]
-  qwen --> diff
+  duties --> jev
+  match --> strip[Validation strip]
+  match --> canvas[Comparison canvas]
+  jev --> canvas
 ```
 
-## What analyze does
+## Key
 
-The duty list still comes from the four catalog graphs. Those graphs are the checklist. The models do not invent new duties.
+The key file is [`OPENAI_key.txt`](OPENAI_key.txt) at the repo root. Do not commit it and do not paste it into a plan, a compose file, or a log.
 
-For each duty, both models receive:
+- Add `OPENAI_key.txt` to [`.gitignore`](.gitignore). `.env` is already ignored. This filename is not.
+- If `OPENAI_API_KEY` is unset, read that file once and set the variable for the process. Strip whitespace. An empty file is treated as no key.
+- [`docker-compose.yml`](docker-compose.yml) passes `OPENAI_API_KEY` into the API service from the host environment. The secret is not written into the YAML.
 
-- duty id, act, title, summary, and requirement elements
-- the policy’s clauses, with clause ids
+## What already exists
 
-They answer with one of `covered`, `partial`, `missing`, `not_applicable`, `undetermined`, `conflict`, `violation`, plus the clause ids they used. Any other string is stored as `undetermined`.
+Leave these files in place. Change only the callable behind the hook.
 
-`/analyze` no longer searches Qdrant for duty credits. Queries still use Qdrant. If the OpenAI key is missing or the Luna call fails, `/analyze` returns 503, because there is no rules score to fall back on. Until the Qwen model exists, its column is empty and the strip is Jev only.
+- [`jev.py`](compliance/src/compliance/jev.py) builds the duty packet inside `classify_applicable_duty`: obligation id, act, title, summary, requirement elements, policy clauses. `_client` is the swap point. Today it is `_noop_client`.
+- [`jev_wire.py`](compliance/src/compliance/jev_wire.py) holds the one `jev = JevClient()` that analysis uses. Keep that singleton.
+- [`service.py`](compliance/src/compliance/service.py) `_jev_block` calls it only after a duty is applicable. N/A rows return before that call. It copies `jev_status`, `jev_clause_ids`, `jev_reason`, and `jev_confidence`. A status outside `ObligationStatus` becomes `undetermined`. `.status` stays the `classify_duty` result. `JevError` returns `{}`, so the sidecar stays empty.
+- [`models.py`](compliance/src/compliance/models.py) already has those four sidecar fields.
+- [`test_jev.py`](compliance/tests/test_jev.py) already covers sidecar-unchanged status, out-of-set status, a failed client, and N/A skipped. The fakes are assigned to `jev._client`, but `_client` is called as a function of the payload dict. Make the fake that same callable. Do not add a second client class.
 
-Penalties still walk GraphIR `PENALIZES` from the Jev status. That link is not a classifier.
+## The one change inside Jev
 
-## Luna client
+Replace `_noop_client` with a callable of the same shape: payload dict in, dict with `status`, `clause_ids`, `reason`, and `confidence` out.
 
-As of 30 Sep 2026 the Decisions API is a limited preview and has no published request schema. Do not invent that body.
+Call chat completions with a strict JSON schema limited to `covered`, `partial`, `missing`, `not_applicable`, `undetermined`, `conflict`, and `violation`. Do not invent a Decisions API body. The model is `gpt-6-luna` when that name is accepted. If the account rejects it, use the chat model the key can actually call and show that name on the canvas. One duty per request. The payload `classify_applicable_duty` already builds is the request content.
 
-- A small client in `compliance/` takes a duty, the clauses, and the allowed statuses, and returns one status plus confidence when the API sends it.
-- With a real key, call the preview first. Map the response onto `ObligationStatus`.
-- If the preview returns 403, call `gpt-6-luna` chat completions with a strict JSON schema limited to those statuses. Same client, same fields.
-- Batch duties when the API accepts more than one question per request.
+Let a missing key or a failed call raise `JevError`. `_jev_block` already turns that into an empty sidecar. Stop swallowing `JevError` inside `classify_applicable_duty`, because that path currently stores `undetermined` and would look like a real answer on the canvas. A Jev failure is not a 503. `/analyze` still returns the matcher result.
 
-## How to train Qwen
+Qdrant search for `/analyze` stays. Jev does not replace retrieval. The comparison run is the thing that requires the key. The product does not.
 
-Train on pairs. Do not train on the 500 policies alone, and do not train on the four acts alone.
+## Comparison canvas
 
-The four datasets say what the law requires. A statute is not an example of a company notice being covered or in violation. The 500 Fortune 500 files are the notices under test. They have no status labels. A model trained on either pile by itself learns to continue that text. It does not learn to verify a policy against a duty.
+On the same cases, score both systems against the human label. Do not train on these cases. Do not write the numbers into the paper.
 
-Each training row is:
+Put the result in one Cursor canvas, `jev-vs-matcher.canvas.tsx`, beside the chat. The numbers are embedded in that file after the run. The canvas shows:
 
-- the duty, copied from DPDP, SPDI, CERT-In, or the IT Act
-- clauses from one company policy
-- one status
-
-Jev proposes that status across the saved policies. A person confirms the rows that go into the training file, starting with low-confidence answers. Those confirmed pairs are what Qwen learns. The four acts are inside every row as the duty text, so the model sees the rule it is applying. The policy clauses are the evidence.
-
-The existing files in [`compliance/tests/benchmark/`](compliance/tests/benchmark/) stay out of the training set. They are the test: after training, Qwen and Jev are scored against `gold_pass.json`, `gold_fail.json`, `gold_partial.json`, and `gold_na.json`.
-
-Fine-tune offline on this machine, export the model, and run it through Ollama as `qwen2.5:3b`. The API container does not train. Do not point this column at the 7B memo model.
-
-## Response shape
-
-[`AnalysisResult`](compliance/src/compliance/models.py) keeps `obligations[].status` as the Jev status. Add `qwen_status` on each obligation, or a parallel list with `obligation_id`, `jev_status`, `qwen_status`, and a short reason. Gaps and the coverage strip use the Jev status only.
+- Cases already in [`compliance/tests/benchmark/`](compliance/tests/benchmark/) (`gold_pass`, `gold_fail`, `gold_partial`, `gold_na`) plus the cases in [`research/polarislex_eval/testbeds/`](research/polarislex_eval/testbeds/) where a case has one gold status.
+- Accuracy, per-status precision/recall/F1, macro-F1, and polarity inversion on the negative tier-1 traps.
+- One row for the matcher, one row for Jev. The matcher status is `obligations[].status` for that duty. The Jev status is `jev_status`.
+- A disagreement count where the two statuses differ. That count does not change the strip.
 
 ## Tests
 
-- A fake Jev client sets `obligations[].status`. The strip counts come from that status.
-- A fake Qwen client that disagrees does not change the strip.
-- An out-of-set answer becomes `undetermined`.
-- `analyze_document` does not call `collect_credits` or `classify_duty`.
+Keep the four tests in [`test_jev.py`](compliance/tests/test_jev.py). They already check that a fake answer leaves `.status` alone, an out-of-set string becomes `undetermined`, a failed client does not 503, and N/A duties are not sent. Point each fake at the payload callable `_client` expects. Do not write a new Jev test module.
+
+## Optional fine-tune
+
+Not a task. Only after the canvas exists, and only if we choose to add it.
+
+Build pairs of one duty plus policy clauses, labeled by a reviewed Jev decision. Keep the gold files as the held-out test. Fine-tune Qwen 2.5 3B offline, serve it with Ollama, and store `qwen_status`. Do not point that column at `qwen2.5:7b-instruct-q4_K_M`. The API image does not train.

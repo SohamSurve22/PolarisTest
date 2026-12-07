@@ -1,0 +1,214 @@
+{
+  "cases": [
+    {
+      "id": "t3-01",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures.",
+      "clauses": [
+        "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "ITACT_SEC_15"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-02",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures.",
+      "clauses": [
+        "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "ITACT_SEC_26"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-03",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures.",
+      "clauses": [
+        "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "ITACT_SEC_30"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-04",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures.",
+      "clauses": [
+        "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "ITACT_SEC_34"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-05",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures.",
+      "clauses": [
+        "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "ITACT_SEC_42_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-06",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures.",
+      "clauses": [
+        "This website privacy policy is published by a private company that is not a certifying authority and does not issue electronic signatures."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "ITACT_SEC_42_SUB_2"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-07",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded.",
+      "clauses": [
+        "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "SPDI_RULE_4_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-08",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded.",
+      "clauses": [
+        "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "SPDI_RULE_5_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-09",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded.",
+      "clauses": [
+        "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "SPDI_RULE_5_SUB_2"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-10",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded.",
+      "clauses": [
+        "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "SPDI_RULE_5_SUB_3"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-11",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded.",
+      "clauses": [
+        "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "SPDI_RULE_5_SUB_4"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-12",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded.",
+      "clauses": [
+        "We are an Indian online retailer. This notice is written only for the Digital Personal Data Protection Act, 2023. The SPDI Rules, 2011 are treated as superseded."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "SPDI_RULE_5_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-13",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This policy is issued under the EU GDPR and does not address India's DPDP Act.",
+      "clauses": [
+        "This policy is issued under the EU GDPR and does not address India's DPDP Act."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-14",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This California notice follows the CCPA and is not an Indian privacy policy.",
+      "clauses": [
+        "This California notice follows the CCPA and is not an Indian privacy policy."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t3-15",
+      "tier": "tier3",
+      "policy_name": "jurisdiction-trap",
+      "policy_text": "This notice is issued under the UK Data Protection Act 2018 only.",
+      "clauses": [
+        "This notice is issued under the UK Data Protection Act 2018 only."
+      ],
+      "ground_truth_status": "not_applicable",
+      "gold_obligation_ids": [
+        "DPDP_SEC_9_SUB_1"
+      ],
+      "polarity_negative": false
+    }
+  ]
+}

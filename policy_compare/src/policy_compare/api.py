@@ -20,6 +20,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
+from compliance.jev import load_openai_api_key
 from compliance.models import AnalysisResult, ComplianceReport
 from compliance.neo4j_scope import Neo4jScopeError, graph_ir_from_neo4j
 from compliance.jurisdictions import default_registry, law_paths_for
@@ -44,7 +45,7 @@ _EXTENSIONS: dict[str, DocumentFormat] = {
   ".htm": DocumentFormat.HTML,
 }
 
-app = FastAPI(title="PolarisLex policy compare")
+app = FastAPI(title="PolarisLex policy compare", on_startup=[load_openai_api_key])
 app.include_router(auth_router)
 app.add_middleware(
   CORSMiddleware,
@@ -173,6 +174,7 @@ async def analyze(
     mapping_failures = []
     policy_openie_view = None
     ollama_client = None
+    policy_builder = None
     try:
       from semantic_graph.semantic_enrichment.ollama_chat import OllamaChatClient
 
@@ -194,6 +196,7 @@ async def analyze(
         policy_graph = None
         mapping_failures = []
         policy_openie_view = None
+        policy_builder = None
 
     graph_ir = None
     if os.environ.get("POLARIS_ANALYZE_GRAPH_SOURCE", "in_process").strip().lower() == "neo4j":

@@ -4,64 +4,6 @@ function fmt(value) {
   return Number(value || 0).toLocaleString();
 }
 
-function overlayCards(summary) {
-  const coverage =
-    summary.topics > 0 ? ((summary.covered / summary.topics) * 100).toFixed(1) : "0.0";
-  return [
-    {
-      key: "nodes",
-      label: "Nodes",
-      value: fmt(summary.nodes),
-      hint: "User graph entities",
-    },
-    {
-      key: "edges",
-      label: "Edges",
-      value: fmt(summary.edges),
-      hint: "User graph relationships",
-    },
-    {
-      key: "coverage",
-      label: "Coverage",
-      value: `${coverage}%`,
-      hint: "Keyword overlay topics",
-      tone: "primary",
-    },
-    {
-      key: "correct",
-      label: "Correct",
-      value: fmt(summary.covered),
-      hint: "Matching topics",
-      tone: "match",
-      icon: "check_circle",
-    },
-    {
-      key: "missing",
-      label: "Missing",
-      value: fmt(summary.missing),
-      hint: "Topics with no keyword hit",
-      tone: "error",
-      icon: "cancel",
-    },
-    {
-      key: "unexpected",
-      label: "Unexpected",
-      value: fmt(summary.extra),
-      hint: "Extra policy sections",
-      tone: "warn",
-      icon: "add_circle",
-    },
-    {
-      key: "conflicts",
-      label: "Conflicts",
-      value: fmt(summary.weak),
-      hint: "Weak topic matches",
-      tone: "conflict",
-      icon: "warning",
-    },
-  ];
-}
-
 function engineCards(summary, analysis) {
   const obligations = analysis.obligations || [];
   const applicable = obligations.filter((row) => row.status !== "not_applicable");
@@ -166,9 +108,13 @@ function engineCards(summary, analysis) {
   ];
 }
 
-export default function CoverageStrip({ summary, analysis }) {
+export default function CoverageStrip({ summary, analysis, analysisError, busy }) {
   const [collapsed, setCollapsed] = useState(false);
-  const cards = analysis ? engineCards(summary, analysis) : overlayCards(summary);
+  const cards = analysis ? engineCards(summary, analysis) : [];
+  const pending = analysis
+    ? ""
+    : analysisError ||
+      (busy ? "Scoring obligations against the statute." : "Run validation again to load the engine score.");
 
   const highlightKeys = ["nodes", "edges", "coverage", "correct", "gaps", "violation"];
   const collapsedChips = cards.filter((c) => highlightKeys.includes(c.key));
@@ -213,7 +159,13 @@ export default function CoverageStrip({ summary, analysis }) {
         </div>
       </div>
 
-      {!collapsed && (
+      {!collapsed && pending ? (
+        <div className="metrics-bar">
+          <p className="metric-hint">{pending}</p>
+        </div>
+      ) : null}
+
+      {!collapsed && cards.length > 0 && (
         <div className="metrics-bar">
           {cards.map((card) => (
             <div className="metric-card" key={card.key}>

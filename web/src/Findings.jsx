@@ -89,7 +89,10 @@ function statute(row) {
   return title || act || row.obligation_id;
 }
 
-function why(row) {
+function why(row, graphMode) {
+  if (graphMode === "jev" && row.jev_reason) {
+    return row.jev_reason;
+  }
   if (row.reason) {
     return row.reason;
   }
@@ -154,6 +157,7 @@ export default function Findings({
   reportError,
   reportBusy,
   onViewReport,
+  graphMode,
 }) {
   const [filter, setFilter] = useState("gaps");
   const obligations = analysis?.obligations || [];
@@ -326,7 +330,7 @@ export default function Findings({
                         ) : null}
                       </div>
                       <div className="findings-why" role="cell">
-                        {why(row)}
+                        {why(row, graphMode)}
                       </div>
                     </div>
                   );
