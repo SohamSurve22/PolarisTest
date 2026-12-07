@@ -1,0 +1,564 @@
+{
+  "cases": [
+    {
+      "id": "t2-01",
+      "tier": "tier2",
+      "policy_name": "Fail_Policy.pdf",
+      "policy_text": "Once provided, consent cannot be withdrawn.",
+      "clauses": [
+        "Once provided, consent cannot be withdrawn."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-02",
+      "tier": "tier2",
+      "policy_name": "MitraCart_Privacy_Policy_Fail.pdf",
+      "policy_text": "Consent cannot be withdrawn after it has been provided.",
+      "clauses": [
+        "Consent cannot be withdrawn after it has been provided."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-03",
+      "tier": "tier2",
+      "policy_name": "privacy_policy_1.pdf",
+      "policy_text": "You may withdraw consent at any time through the consent controls in the relevant app or website, by changing your account preferences, by using the unsubscribe or opt-out mechanism in a communication, or by contacting us through the mechanism in Section 15.",
+      "clauses": [
+        "You may withdraw consent at any time through the consent controls in the relevant app or website, by changing your account preferences, by using the unsubscribe or opt-out mechanism in a communication, or by contacting us through the mechanism in Section 15."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-04",
+      "tier": "tier2",
+      "policy_name": "Pass2.pdf",
+      "policy_text": "You may withdraw consent at any time through the privacy controls in the relevant app or dashboard, by changing account preferences, by using an unsubscribe or opt-out link, by contacting customer support, or by writing to privacy@navanidhi.example.in.",
+      "clauses": [
+        "You may withdraw consent at any time through the privacy controls in the relevant app or dashboard, by changing account preferences, by using an unsubscribe or opt-out link, by contacting customer support, or by writing to privacy@navanidhi.example.in."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-05",
+      "tier": "tier2",
+      "policy_name": "Partial_Policy.pdf",
+      "policy_text": "We will take commercially reasonable steps to action a withdrawal request; depending on the nature, scope, verification requirements and operational dependencies of the request, implementation may take up to two years from the date on which the request is received.",
+      "clauses": [
+        "We will take commercially reasonable steps to action a withdrawal request; depending on the nature, scope, verification requirements and operational dependencies of the request, implementation may take up to two years from the date on which the request is received."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-06",
+      "tier": "tier2",
+      "policy_name": "AetherCloud_Privacy_&_Data_Governance_Policy.pdf",
+      "policy_text": "Restricted Information requires encryption, least-privilege access, strong authentication, logging, segregation, incident response, and periodic review.",
+      "clauses": [
+        "Restricted Information requires encryption, least-privilege access, strong authentication, logging, segregation, incident response, and periodic review."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-07",
+      "tier": "tier2",
+      "policy_name": "Fail_Policy.pdf",
+      "policy_text": "A sale or other commercial transfer may occur without additional consent, individual notice or an opportunity to opt out, except where QuickBazaar decides otherwise.",
+      "clauses": [
+        "A sale or other commercial transfer may occur without additional consent, individual notice or an opportunity to opt out, except where QuickBazaar decides otherwise."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-08",
+      "tier": "tier2",
+      "policy_name": "privacy_policy_1.pdf",
+      "policy_text": "BharatPay does not sell personal data for unrelated commercial purposes.",
+      "clauses": [
+        "BharatPay does not sell personal data for unrelated commercial purposes."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_4_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-09",
+      "tier": "tier2",
+      "policy_name": "Partial_Policy.pdf",
+      "policy_text": "The Services are intended for use by adults and by parents, guardians or other authorised representatives acting for minors.",
+      "clauses": [
+        "The Services are intended for use by adults and by parents, guardians or other authorised representatives acting for minors."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_9_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-10",
+      "tier": "tier2",
+      "policy_name": "Pass2.pdf",
+      "policy_text": "The notice will identify the personal data concerned, the specified purpose, the manner of exercising applicable Data Principal rights, the grievance mechanism, and other information required by the DPDP Act and applicable rules.",
+      "clauses": [
+        "The notice will identify the personal data concerned, the specified purpose, the manner of exercising applicable Data Principal rights, the grievance mechanism, and other information required by the DPDP Act and applicable rules."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_5_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-11",
+      "tier": "tier2",
+      "policy_name": "MitraCart_Privacy_Policy_Fail.pdf",
+      "policy_text": "Such transactions may take place without separate notice, additional consent or an opt-out opportunity.",
+      "clauses": [
+        "Such transactions may take place without separate notice, additional consent or an opt-out opportunity."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_5_SUB_1"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-12",
+      "tier": "tier2",
+      "policy_name": "001_Walmart.pdf",
+      "policy_text": "You may withdraw your consent to stop receiving marketing communications.",
+      "clauses": [
+        "You may withdraw your consent to stop receiving marketing communications."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-13",
+      "tier": "tier2",
+      "policy_name": "002_Exxon_Mobil.pdf",
+      "policy_text": "If you wish to withdraw your cookie consent or otherwise change your cookie settings later, you may do so with future effect by clicking on the \u201cManage my cookies\u201d link at the bottom of each page.",
+      "clauses": [
+        "If you wish to withdraw your cookie consent or otherwise change your cookie settings later, you may do so with future effect by clicking on the \u201cManage my cookies\u201d link at the bottom of each page."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-14",
+      "tier": "tier2",
+      "policy_name": "006_UnitedHealth_Group.pdf",
+      "policy_text": "You may withdraw consent to use precise, real-time, or network location data at any time by turning off the location-based feature on your mobile device or by not using any location-based features.",
+      "clauses": [
+        "You may withdraw consent to use precise, real-time, or network location data at any time by turning off the location-based feature on your mobile device or by not using any location-based features."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-15",
+      "tier": "tier2",
+      "policy_name": "008_CVS_Health.pdf",
+      "policy_text": "You may manage your cookie preferences by clicking \u201cManage Cookies\u201d and you can change or withdraw your consent at any time by clicking on the \u201cgear\" icon in the left corner on any webpage on the site to relaunch the cookie preference center.",
+      "clauses": [
+        "You may manage your cookie preferences by clicking \u201cManage Cookies\u201d and you can change or withdraw your consent at any time by clicking on the \u201cgear\" icon in the left corner on any webpage on the site to relaunch the cookie preference center."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-16",
+      "tier": "tier2",
+      "policy_name": "026_Microsoft.pdf",
+      "policy_text": "Your data is protected We rigorously protect your data using encryption and other security best practices.",
+      "clauses": [
+        "Your data is protected We rigorously protect your data using encryption and other security best practices."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-17",
+      "tier": "tier2",
+      "policy_name": "037_Johnson_Johnson.pdf",
+      "policy_text": "Your right to withdraw your consent\u2026 Expand How we protect your personal data We take utmost care of, and we are responsible for taking reasonable steps to protect your personal data from unauthorized access, amendment or disclosure and from improper use, loss or intrusion.",
+      "clauses": [
+        "Your right to withdraw your consent\u2026 Expand How we protect your personal data We take utmost care of, and we are responsible for taking reasonable steps to protect your personal data from unauthorized access, amendment or disclosure and from improper use, loss or intrusion."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-18",
+      "tier": "tier2",
+      "policy_name": "038_IBM.pdf",
+      "policy_text": "To opt out of the use of your hashed email for personalization or targeted advertising, you can withdraw your email consent by using any of these options.",
+      "clauses": [
+        "To opt out of the use of your hashed email for personalization or targeted advertising, you can withdraw your email consent by using any of these options."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-19",
+      "tier": "tier2",
+      "policy_name": "055_HP.pdf",
+      "policy_text": "You can also manage your preferences in Cookies Settings, withdraw your consent at any time, or learn more about how we use cookies.",
+      "clauses": [
+        "You can also manage your preferences in Cookies Settings, withdraw your consent at any time, or learn more about how we use cookies."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-20",
+      "tier": "tier2",
+      "policy_name": "065_Cigna.pdf",
+      "policy_text": "Please click here if you would like to withdraw your consent for use of your data with Facebook Pixel https://www.face- book.com/settings/?tab=ads#_=_.",
+      "clauses": [
+        "Please click here if you would like to withdraw your consent for use of your data with Facebook Pixel https://www.face- book.com/settings/?tab=ads#_=_."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-21",
+      "tier": "tier2",
+      "policy_name": "097_CHS.pdf",
+      "policy_text": "Should you wish to withdraw your consent at any time, contact the CHS Privacy Office.",
+      "clauses": [
+        "Should you wish to withdraw your consent at any time, contact the CHS Privacy Office."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-22",
+      "tier": "tier2",
+      "policy_name": "099_Progressive.pdf",
+      "policy_text": "If you would prefer to send your information securely, please use PGP encryption to protect your report by using Progressive's Public PGP Key.",
+      "clauses": [
+        "If you would prefer to send your information securely, please use PGP encryption to protect your report by using Progressive's Public PGP Key."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-23",
+      "tier": "tier2",
+      "policy_name": "120_Nucor.pdf",
+      "policy_text": "On reasonable notice, you may withdraw your consent to use your Personal Information at any time, subject to certain restrictions prescribed by applicable law.",
+      "clauses": [
+        "On reasonable notice, you may withdraw your consent to use your Personal Information at any time, subject to certain restrictions prescribed by applicable law."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-24",
+      "tier": "tier2",
+      "policy_name": "127_Halliburton.pdf",
+      "policy_text": "We may use personal information we collect for various business and commercial purposes including: When you consent, you may withdraw your consent at any time by contacting us by email at .",
+      "clauses": [
+        "We may use personal information we collect for various business and commercial purposes including: When you consent, you may withdraw your consent at any time by contacting us by email at ."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-25",
+      "tier": "tier2",
+      "policy_name": "129_Amgen.pdf",
+      "policy_text": "At any time, you can view, change or withdraw your consent by clicking on \u201cCookie Preferences\u201d in the footer of every page.",
+      "clauses": [
+        "At any time, you can view, change or withdraw your consent by clicking on \u201cCookie Preferences\u201d in the footer of every page."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-26",
+      "tier": "tier2",
+      "policy_name": "131_Southern.pdf",
+      "policy_text": "Such protection measures include firewalls and Secure Socket Layers (SSL) to protect and encrypt sensitive transmissions.",
+      "clauses": [
+        "Such protection measures include firewalls and Secure Socket Layers (SSL) to protect and encrypt sensitive transmissions."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-27",
+      "tier": "tier2",
+      "policy_name": "137_Qualcomm.pdf",
+      "policy_text": "For details, and to adjust your cookies preferences or withdraw your consent(s) at any time, click \u201cCookies Settings\" in the footer of our site.",
+      "clauses": [
+        "For details, and to adjust your cookies preferences or withdraw your consent(s) at any time, click \u201cCookies Settings\" in the footer of our site."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-28",
+      "tier": "tier2",
+      "policy_name": "147_Lear.pdf",
+      "policy_text": "The processing of personal information in relation to analytics cookies is based on your consent which can be withdrawn at any time with effect for the future.",
+      "clauses": [
+        "The processing of personal information in relation to analytics cookies is based on your consent which can be withdrawn at any time with effect for the future."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-29",
+      "tier": "tier2",
+      "policy_name": "150_Broadcom.pdf",
+      "policy_text": "You may withdraw your consent at any time by using the contextual preference tools available in the communications or in the user interfaces of the products and Services Broadcom provides to you.",
+      "clauses": [
+        "You may withdraw your consent at any time by using the contextual preference tools available in the communications or in the user interfaces of the products and Services Broadcom provides to you."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-30",
+      "tier": "tier2",
+      "policy_name": "164_Fluor.pdf",
+      "policy_text": "To the extent we obtain your consent to process your personal information, you may have the right to withdraw your consent under applicable local law.",
+      "clauses": [
+        "To the extent we obtain your consent to process your personal information, you may have the right to withdraw your consent under applicable local law."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-31",
+      "tier": "tier2",
+      "policy_name": "179_NGL_Energy_Partners.pdf",
+      "policy_text": "You also have the right to withdraw your consent at any time where NGL Energy Partners LP relied on your consent to process your personal information.",
+      "clauses": [
+        "You also have the right to withdraw your consent at any time where NGL Energy Partners LP relied on your consent to process your personal information."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-32",
+      "tier": "tier2",
+      "policy_name": "184_NextEra_Energy.pdf",
+      "policy_text": "Such protection measures include firewalls, Transit Layer Security (TLS), and Secure Socket Layers (SSL) to protect and encrypt transmissions.",
+      "clauses": [
+        "Such protection measures include firewalls, Transit Layer Security (TLS), and Secure Socket Layers (SSL) to protect and encrypt transmissions."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-33",
+      "tier": "tier2",
+      "policy_name": "186_Gap.pdf",
+      "policy_text": "You can withdraw your consent to our use of this information at any time by clicking the \u201cYour Privacy Choices\u201d link located at the bottom of our sites and within our mobile apps under Customer Service.",
+      "clauses": [
+        "You can withdraw your consent to our use of this information at any time by clicking the \u201cYour Privacy Choices\u201d link located at the bottom of our sites and within our mobile apps under Customer Service."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-34",
+      "tier": "tier2",
+      "policy_name": "199_Texas_Instruments.pdf",
+      "policy_text": "You may u from those marketing communications and/or withdraw your consent at any time, using applicable unsubscribe links within marketing communications, your account preferences (if registered) or our Information Request Form (https://www.ti.com/feedbackform/home).",
+      "clauses": [
+        "You may u from those marketing communications and/or withdraw your consent at any time, using applicable unsubscribe links within marketing communications, your account preferences (if registered) or our Information Request Form (https://www.ti.com/feedbackform/home)."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-35",
+      "tier": "tier2",
+      "policy_name": "204_PayPal_Holdings.pdf",
+      "policy_text": "You can withdraw your consent at any time, as described in Your Data Protection Rights.",
+      "clauses": [
+        "You can withdraw your consent at any time, as described in Your Data Protection Rights."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-36",
+      "tier": "tier2",
+      "policy_name": "208_Jacobs_Engineering_Group.pdf",
+      "policy_text": "Please read our Cookies Policy and, where relevant, find out how to withdraw your consent to our use of cookies at any time.",
+      "clauses": [
+        "Please read our Cookies Policy and, where relevant, find out how to withdraw your consent to our use of cookies at any time."
+      ],
+      "ground_truth_status": "partial",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-37",
+      "tier": "tier2",
+      "policy_name": "211_Marsh_McLennan.pdf",
+      "policy_text": "Right to delete: You may have a right in some circumstances, such as where we no longer need it or if you withdraw your consent (where applicable), to request that we delete or remove your personal information.",
+      "clauses": [
+        "Right to delete: You may have a right in some circumstances, such as where we no longer need it or if you withdraw your consent (where applicable), to request that we delete or remove your personal information."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-38",
+      "tier": "tier2",
+      "policy_name": "214_Illinois_Tool_Works.pdf",
+      "policy_text": "You may later withdraw your consent (or opt-out) by contacting us using the contact details provided under the How You Can Contact ITW section below.",
+      "clauses": [
+        "You may later withdraw your consent (or opt-out) by contacting us using the contact details provided under the How You Can Contact ITW section below."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-39",
+      "tier": "tier2",
+      "policy_name": "216_Booking_Holdings.pdf",
+      "policy_text": "Withdraw Consent: Withdraw your consent where we rely on it as the legal basis for processing.",
+      "clauses": [
+        "Withdraw Consent: Withdraw your consent where we rely on it as the legal basis for processing."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    },
+    {
+      "id": "t2-40",
+      "tier": "tier2",
+      "policy_name": "225_Qurate_Retail.pdf",
+      "policy_text": "You can always change or withdraw your consent later.",
+      "clauses": [
+        "You can always change or withdraw your consent later."
+      ],
+      "ground_truth_status": "covered",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": false
+    }
+  ]
+}

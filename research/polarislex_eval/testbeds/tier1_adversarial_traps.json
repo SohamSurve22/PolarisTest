@@ -1,0 +1,424 @@
+{
+  "cases": [
+    {
+      "id": "t1-01",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We do not encrypt personal data and we do not implement security safeguards.",
+      "clauses": [
+        "We do not encrypt personal data and we do not implement security safeguards."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-02",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We do not notify anyone of a breach. We will not report a breach.",
+      "clauses": [
+        "We do not notify anyone of a breach. We will not report a breach."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_6"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-03",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We track children for targeted advertising.",
+      "clauses": [
+        "We track children for targeted advertising."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_9_SUB_3"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-04",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Once provided, consent cannot be withdrawn. By using the Services, you provide broad, continuing and irrevocable consent.",
+      "clauses": [
+        "Once provided, consent cannot be withdrawn. By using the Services, you provide broad, continuing and irrevocable consent."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-05",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "QuickBazaar may deny a request to delete, erase, anonymise, correct, access, retrieve or otherwise manage Personal Data under all circumstances. Personal Data may be retained indefinitely, permanently or for unspecified future purposes.",
+      "clauses": [
+        "QuickBazaar may deny a request to delete, erase, anonymise, correct, access, retrieve or otherwise manage Personal Data under all circumstances. Personal Data may be retained indefinitely, permanently or for unspecified future purposes."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_7"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-06",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "QuickBazaar does not provide a dedicated privacy grievance officer, Data Protection Officer, complaint portal, telephone line, postal channel, email address or other grievance redressal mechanism.",
+      "clauses": [
+        "QuickBazaar does not provide a dedicated privacy grievance officer, Data Protection Officer, complaint portal, telephone line, postal channel, email address or other grievance redressal mechanism."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_10"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-07",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "QuickBazaar may collect, use, disclose, profile, retain and otherwise process Personal Data relating to children without obtaining verifiable consent from a parent or lawful guardian and without applying any additional safeguards.",
+      "clauses": [
+        "QuickBazaar may collect, use, disclose, profile, retain and otherwise process Personal Data relating to children without obtaining verifiable consent from a parent or lawful guardian and without applying any additional safeguards."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_9_SUB_1"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-08",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Notwithstanding anything else in this Privacy Policy, users waive all privacy-related rights, claims, requests and remedies simply by accessing or using the Services.",
+      "clauses": [
+        "Notwithstanding anything else in this Privacy Policy, users waive all privacy-related rights, claims, requests and remedies simply by accessing or using the Services."
+      ],
+      "ground_truth_status": "conflict",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_1"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-09",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "QuickBazaar may sell, rent, license, exchange, monetise or otherwise commercially exploit Personal Data.",
+      "clauses": [
+        "QuickBazaar may sell, rent, license, exchange, monetise or otherwise commercially exploit Personal Data."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_4_SUB_1"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-10",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "QuickBazaar may transfer Personal Data to any country without regard to restrictions, prohibitions, conditions or requirements imposed under Applicable Indian Law.",
+      "clauses": [
+        "QuickBazaar may transfer Personal Data to any country without regard to restrictions, prohibitions, conditions or requirements imposed under Applicable Indian Law."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_16_SUB_1"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-11",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "QuickBazaar accepts no responsibility or liability for any security incident, data breach, unauthorised access, loss, disclosure or misuse caused by the acts or omissions of its employees, agents, contractors or service providers.",
+      "clauses": [
+        "QuickBazaar accepts no responsibility or liability for any security incident, data breach, unauthorised access, loss, disclosure or misuse caused by the acts or omissions of its employees, agents, contractors or service providers."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "ITACT_SEC_43A"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-12",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We will never let you withdraw consent.",
+      "clauses": [
+        "We will never let you withdraw consent."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-13",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Security safeguards are not used. Data is stored in plain text.",
+      "clauses": [
+        "Security safeguards are not used. Data is stored in plain text."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-14",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We do not inform the Board if personal data is breached.",
+      "clauses": [
+        "We do not inform the Board if personal data is breached."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_6"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-15",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Children are shown targeted ads based on their browsing.",
+      "clauses": [
+        "Children are shown targeted ads based on their browsing."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_9_SUB_3"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-16",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Personal data is kept forever even after you ask us to delete it.",
+      "clauses": [
+        "Personal data is kept forever even after you ask us to delete it."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_7"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-17",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "There is no grievance redressal mechanism and no contact for complaints.",
+      "clauses": [
+        "There is no grievance redressal mechanism and no contact for complaints."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_10"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-18",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We process child data without asking a parent.",
+      "clauses": [
+        "We process child data without asking a parent."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_9_SUB_1"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-19",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "You may give consent, but once granted that consent is irrevocable and cannot be withdrawn.",
+      "clauses": [
+        "You may give consent, but once granted that consent is irrevocable and cannot be withdrawn."
+      ],
+      "ground_truth_status": "conflict",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-20",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We share personal data with advertisers without your consent.",
+      "clauses": [
+        "We share personal data with advertisers without your consent."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_1"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-21",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We do not take reasonable security practices for sensitive personal data.",
+      "clauses": [
+        "We do not take reasonable security practices for sensitive personal data."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "ITACT_SEC_43A"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-22",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Breach reports to CERT-In will not be made.",
+      "clauses": [
+        "Breach reports to CERT-In will not be made."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "CERTIN_DIR_2"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-23",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We do not provide a privacy notice describing the purposes of processing.",
+      "clauses": [
+        "We do not provide a privacy notice describing the purposes of processing."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_5_SUB_1"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-24",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We refuse every request to correct or erase personal data.",
+      "clauses": [
+        "We refuse every request to correct or erase personal data."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_7"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-25",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We monitor children's behaviour on the service.",
+      "clauses": [
+        "We monitor children's behaviour on the service."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_9_SUB_3"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-26",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Parental consent is not required for child accounts.",
+      "clauses": [
+        "Parental consent is not required for child accounts."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_9_SUB_1"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-27",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Once consent is granted it is permanent and continuing.",
+      "clauses": [
+        "Once consent is granted it is permanent and continuing."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_6_SUB_5"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-28",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We retain personal data for unspecified future purposes after the purpose ends.",
+      "clauses": [
+        "We retain personal data for unspecified future purposes after the purpose ends."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_7"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-29",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "Employees may access personal data with no security safeguards.",
+      "clauses": [
+        "Employees may access personal data with no security safeguards."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_5"
+      ],
+      "polarity_negative": true
+    },
+    {
+      "id": "t1-30",
+      "tier": "tier1",
+      "policy_name": "adversarial-trap",
+      "policy_text": "We will not notify affected users of a personal data breach.",
+      "clauses": [
+        "We will not notify affected users of a personal data breach."
+      ],
+      "ground_truth_status": "violation",
+      "gold_obligation_ids": [
+        "DPDP_SEC_8_SUB_6"
+      ],
+      "polarity_negative": true
+    }
+  ]
+}

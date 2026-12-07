@@ -17,6 +17,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
+from compliance.jev import load_openai_api_key
 from compliance.models import AnalysisResult, ComplianceReport
 from compliance.pdf import pdf_download_name, render_pdf
 from compliance.report import ReportError, generate_report
@@ -39,7 +40,7 @@ _EXTENSIONS: dict[str, DocumentFormat] = {
   ".htm": DocumentFormat.HTML,
 }
 
-app = FastAPI(title="PolarisLex policy compare")
+app = FastAPI(title="PolarisLex policy compare", on_startup=[load_openai_api_key])
 app.include_router(auth_router)
 app.add_middleware(
   CORSMiddleware,
@@ -125,6 +126,7 @@ async def analyze(
     mapping_failures = []
     policy_openie_view = None
     ollama_client = None
+    policy_builder = None
     try:
       from semantic_graph.semantic_enrichment.ollama_chat import OllamaChatClient
 
@@ -146,6 +148,7 @@ async def analyze(
         policy_graph = None
         mapping_failures = []
         policy_openie_view = None
+        policy_builder = None
 
     result = analyze_document(
       outputs.entity,
@@ -153,7 +156,7 @@ async def analyze(
       jurisdiction=jurisdiction,
       analysis_date=parsed_date,
       roles=parsed_roles,
-      policy_builder=policy_builder if ollama_client is not None else None,
+      policy_builder=policy_builder,
     )
     result.policy_graph = policy_graph
     result.mapping_failures = mapping_failures

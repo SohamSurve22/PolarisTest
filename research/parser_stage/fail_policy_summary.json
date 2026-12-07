@@ -1,0 +1,170 @@
+{
+  "source": "test_policy/Fail_Policy.pdf",
+  "document_id": "DOC_5456de01",
+  "filename": "Fail_Policy.pdf",
+  "format": "pdf",
+  "page_count": 9,
+  "extraction_notes": [],
+  "cleaning_notes": [
+    "Replaced PDF ligatures with standard character sequences",
+    "Trimmed trailing whitespace on each line"
+  ],
+  "section_count": 21,
+  "section_titles": [
+    {
+      "section_id": "S001",
+      "title": null,
+      "level": 1
+    },
+    {
+      "section_id": "S002",
+      "title": "1. Definitions and Interpretation",
+      "level": 1
+    },
+    {
+      "section_id": "S003",
+      "title": "2. Information We CollectQuickBazaar may collect, obtain, generate or otherwise process any Personal Data or",
+      "level": 1
+    },
+    {
+      "section_id": "S004",
+      "title": "The information we may collect includes, without limitation, the following",
+      "level": 1
+    },
+    {
+      "section_id": "S005",
+      "title": "3. Purposes of Processing",
+      "level": 1
+    },
+    {
+      "section_id": "S006",
+      "title": "4. Consent and User Choices",
+      "level": 1
+    },
+    {
+      "section_id": "S007",
+      "title": "5. Cookies, Tracking and Automated Technologies",
+      "level": 1
+    },
+    {
+      "section_id": "S008",
+      "title": "6. Sharing and Disclosure of Personal Data",
+      "level": 1
+    },
+    {
+      "section_id": "S009",
+      "title": "7. Children's Personal Data",
+      "level": 1
+    },
+    {
+      "section_id": "S010",
+      "title": "8. Retention and Deletion",
+      "level": 1
+    },
+    {
+      "section_id": "S011",
+      "title": "9. Security",
+      "level": 1
+    },
+    {
+      "section_id": "S012",
+      "title": "10. International Transfers",
+      "level": 1
+    },
+    {
+      "section_id": "S013",
+      "title": "11. Rights and Requests",
+      "level": 1
+    },
+    {
+      "section_id": "S014",
+      "title": "12. Grievance Redressal and Complaints",
+      "level": 1
+    },
+    {
+      "section_id": "S015",
+      "title": "13. Third-Party Services and Links",
+      "level": 1
+    },
+    {
+      "section_id": "S016",
+      "title": "14. Accuracy and User Responsibilities",
+      "level": 1
+    },
+    {
+      "section_id": "S017",
+      "title": "15. Changes to this Privacy Policy",
+      "level": 1
+    },
+    {
+      "section_id": "S018",
+      "title": "16. Suspension and Termination",
+      "level": 1
+    },
+    {
+      "section_id": "S019",
+      "title": "17. Indemnity and Limitation of Liability",
+      "level": 1
+    },
+    {
+      "section_id": "S020",
+      "title": "19. Contact Information",
+      "level": 1
+    },
+    {
+      "section_id": "S021",
+      "title": "20. Entire Understanding",
+      "level": 1
+    }
+  ],
+  "clause_count": 92,
+  "roles": {
+    "STATEMENT": 90,
+    "LIST_ITEM": 1,
+    "HEADING": 1
+  },
+  "entity_count": 87,
+  "entities_by_type": {
+    "DATE": 2,
+    "LEGAL_OBJECT": 73,
+    "LEGAL_DOCUMENT": 6,
+    "LEGAL_ACTOR": 5,
+    "TIME": 1
+  },
+  "reference_count": 0,
+  "semantic_chunk_count": 92,
+  "example_clause": {
+    "clause_id": "S002_C003",
+    "section_id": "S002",
+    "section_title": "1. Definitions and Interpretation",
+    "role": "STATEMENT",
+    "confidence": 0.65,
+    "clause_text": "\"Applicable Law\" means all applicable laws, regulations, rules, directions, notifications\nand governmental requirements in force in India or elsewhere, including the Digital\nPersonal Data Protection Act, 2023 (the \"DPDP Act\"), the Information Technology Act, 2000,\nand rules and regulations issued under them.",
+    "entities": [
+      {
+        "entity_text": "regulations",
+        "entity_type": "LEGAL_DOCUMENT"
+      },
+      {
+        "entity_text": "rules",
+        "entity_type": "LEGAL_DOCUMENT"
+      },
+      {
+        "entity_text": "Personal Data",
+        "entity_type": "LEGAL_OBJECT"
+      },
+      {
+        "entity_text": "DPDP Act",
+        "entity_type": "LEGAL_DOCUMENT"
+      },
+      {
+        "entity_text": "rules",
+        "entity_type": "LEGAL_DOCUMENT"
+      },
+      {
+        "entity_text": "regulations",
+        "entity_type": "LEGAL_DOCUMENT"
+      }
+    ]
+  }
+}

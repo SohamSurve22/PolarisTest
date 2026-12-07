@@ -12,6 +12,16 @@ import LandingPage from "./LandingPage.jsx";
 import { paintIdealFromAnalysis, paintPolicyFromAnalysis, paintPolicyFromJev } from "./paintAnalysis.js";
 import LoginPage from "./LoginPage.jsx";
 
+function withoutMatchStatus(graph) {
+  if (!graph) {
+    return graph;
+  }
+  return {
+    ...graph,
+    nodes: graph.nodes.map((node) => ({ ...node, status: undefined })),
+  };
+}
+
 function counts(result) {
   const topics = result?.ideal?.nodes?.filter((node) => node.kind === "topic") || [];
   return {
@@ -203,12 +213,14 @@ export default function App() {
   }
 
   const summary = counts(result);
+  const structurePolicy = result ? withoutMatchStatus(result.policy) : null;
+  const structureIdeal = result ? withoutMatchStatus(result.ideal) : null;
   const paintedPolicy =
-    result && analysis ? paintPolicyFromAnalysis(result.policy, analysis) : result?.policy;
+    result && analysis ? paintPolicyFromAnalysis(result.policy, analysis) : structurePolicy;
   const jevPaintedPolicy =
-    result && analysis ? paintPolicyFromJev(result.policy, analysis) : result?.policy;
+    result && analysis ? paintPolicyFromJev(result.policy, analysis) : structurePolicy;
   const paintedIdeal =
-    result && analysis ? paintIdealFromAnalysis(result.ideal, analysis) : result?.ideal;
+    result && analysis ? paintIdealFromAnalysis(result.ideal, analysis) : structureIdeal;
   const activeUserGraph = userGraphMode === "jev" ? jevPaintedPolicy : paintedPolicy;
   const hasJevData = !!(analysis?.obligations?.some((o) => o.jev_status));
   const workspace = result != null;
@@ -329,7 +341,12 @@ export default function App() {
         </main>
       ) : reportPage && report ? (
         <>
-          <CoverageStrip summary={summary} analysis={analysis} />
+          <CoverageStrip
+            summary={summary}
+            analysis={analysis}
+            analysisError={analysisError}
+            busy={validationBusy}
+          />
           <div className="workspace">
             <ReportPage
               report={report}
@@ -340,15 +357,22 @@ export default function App() {
         </>
       ) : (
         <>
-          <CoverageStrip summary={summary} analysis={analysis} />
+          <CoverageStrip
+            summary={summary}
+            analysis={analysis}
+            analysisError={analysisError}
+            busy={validationBusy}
+          />
           <div className="workspace">
             <div className="graph-column">
               <GraphBoard
                 title="User Graph (Generated)"
                 hint={
-                  userGraphMode === "jev"
-                    ? "Jev (Path B) — coloured by second-opinion AI status. Orange/red may differ from Path A."
-                    : "Green = section helped cover an obligation. Orange = partial. Red = only matched a gap."
+                  !analysis
+                    ? "Policy structure only. Colors appear after the engine score loads."
+                    : userGraphMode === "jev"
+                      ? "Jev (Path B) — coloured by second-opinion AI status. Orange/red may differ from Path A."
+                      : "Green = section helped cover an obligation. Orange = partial. Red = only matched a gap."
                 }
                 tone="user"
                 graph={activeUserGraph}
@@ -370,7 +394,11 @@ export default function App() {
               />
               <GraphBoard
                 title="Ideal Graph (Target)"
-                hint="Green = covered obligation. Orange = partial. Red = missing. Matches the Analysis counts."
+                hint={
+                  analysis
+                    ? "Green = covered obligation. Orange = partial. Red = missing. Matches the Analysis counts."
+                    : "Statute structure only. Colors appear after the engine score loads."
+                }
                 tone="ideal"
                 graph={paintedIdeal}
                 selectedId={focusIdealId}
@@ -378,6 +406,7 @@ export default function App() {
                 onSelect={selectFromIdeal}
                 selected={focusIdealId ? selected : null}
                 analysis={analysis}
+                graphMode={userGraphMode}
                 onClearSelection={() => {
                   setSelected(null);
                   setFocusIdealId(null);
@@ -395,6 +424,7 @@ export default function App() {
               reportError={reportError}
               reportBusy={reportBusy}
               onViewReport={() => setReportPage(true)}
+              graphMode={userGraphMode}
             />
           </div>
         </>

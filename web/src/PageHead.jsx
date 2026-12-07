@@ -12,7 +12,7 @@ export default function PageHead({ tab, fileName, workspace, analysis, onLoadPol
     );
   }
 
-  const version = analysis ? "engine" : "overlay";
+  const version = analysis ? "engine" : "engine pending";
   return (
     <div className="page-head">
       <div>
@@ -28,7 +28,7 @@ export default function PageHead({ tab, fileName, workspace, analysis, onLoadPol
               <span className="meta-mono">Version: {version}</span>
             </>
           ) : (
-            <span className="page-meta-item">Load a policy to overlay against the ideal graph</span>
+            <span className="page-meta-item">Load a policy to score it against the statute</span>
           )}
         </p>
       </div>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PolarisLex parser · Fail_Policy.pdf</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e7e5e4;
+    --paper: #fafaf9;
+    --card: #ffffff;
+    --accent: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.45 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 32px 40px; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  .sub code, code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+  .flow {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin: 0 0 18px; color: var(--muted); font-size: 13px;
+  }
+  .flow span {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+  }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat .n { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
+  .stat .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; align-items: center; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); min-width: 72px; }
+  .pill { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+  .pill b { font-weight: 650; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  .sections {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 16px; margin: 0; list-style: none;
+  }
+  .sections li { margin: 0; font-size: 13.5px; overflow-wrap: anywhere; }
+  .notes { color: var(--muted); font-size: 13px; margin: 8px 0 0; padding-left: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; margin: 0 0 10px;
+  }
+  .card header { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+  .card p { margin: 0 0 8px; }
+  .role {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px;
+    letter-spacing: 0.04em; border-radius: 999px; padding: 2px 8px; background: #eff6ff; color: var(--accent);
+  }
+  .role.LIST_ITEM { background: #fef3c7; color: #92400e; }
+  .role.HEADING { background: #ecfdf5; color: #047857; }
+  .sec { color: var(--muted); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: #f5f5f4; border-radius: 999px; padding: 2px 8px; font-size: 12px;
+  }
+  .chip em { font-style: normal; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Document parser output</h1>
+  <p class="sub">PolarisLex · <code>Fail_Policy.pdf</code> · <code>DOC_5456de01</code> · pdf · 9 pages</p>
+  <div class="flow">
+    <span>Load</span>→<span>Clean</span>→<span>Sections</span>→<span>Clauses</span>→<span>Roles</span>→<span>Entities</span>→<span>Chunks</span>
+  </div>
+  <div class="stats"><div class="stat"><div class="n">9</div><div class="k">Pages</div></div><div class="stat"><div class="n">21</div><div class="k">Sections</div></div><div class="stat"><div class="n">92</div><div class="k">Clauses</div></div><div class="stat"><div class="n">87</div><div class="k">Entities</div></div><div class="stat"><div class="n">0</div><div class="k">References</div></div><div class="stat"><div class="n">92</div><div class="k">Chunks</div></div></div>
+  <div class="row"><span class="label">Roles</span><span class="pill">STATEMENT <b>90</b></span><span class="pill">LIST_ITEM <b>1</b></span><span class="pill">HEADING <b>1</b></span></div>
+  <div class="row"><span class="label">Entities</span><span class="pill ent">LEGAL_OBJECT <b>73</b></span><span class="pill ent">LEGAL_DOCUMENT <b>6</b></span><span class="pill ent">LEGAL_ACTOR <b>5</b></span><span class="pill ent">DATE <b>2</b></span><span class="pill ent">TIME <b>1</b></span></div>
+  <h2>Sections</h2>
+  <ol class="sections"><li><code>S001</code> (untitled preamble)</li><li><code>S002</code> 1. Definitions and Interpretation</li><li><code>S003</code> 2. Information We CollectQuickBazaar may collect, obtain, generate or otherwise process any Personal Data or</li><li><code>S004</code> The information we may collect includes, without limitation, the following</li><li><code>S005</code> 3. Purposes of Processing</li><li><code>S006</code> 4. Consent and User Choices</li><li><code>S007</code> 5. Cookies, Tracking and Automated Technologies</li><li><code>S008</code> 6. Sharing and Disclosure of Personal Data</li><li><code>S009</code> 7. Children&#x27;s Personal Data</li><li><code>S010</code> 8. Retention and Deletion</li><li><code>S011</code> 9. Security</li><li><code>S012</code> 10. International Transfers</li><li><code>S013</code> 11. Rights and Requests</li><li><code>S014</code> 12. Grievance Redressal and Complaints</li><li><code>S015</code> 13. Third-Party Services and Links</li><li><code>S016</code> 14. Accuracy and User Responsibilities</li><li><code>S017</code> 15. Changes to this Privacy Policy</li><li><code>S018</code> 16. Suspension and Termination</li><li><code>S019</code> 17. Indemnity and Limitation of Liability</li><li><code>S020</code> 19. Contact Information</li><li><code>S021</code> 20. Entire Understanding</li></ol>
+  <ul class="notes"><li>Replaced PDF ligatures with standard character sequences</li><li>Trimmed trailing whitespace on each line</li></ul>
+  <h2>Clauses</h2>
+  
+    <article class="card">
+      <header>
+        <code>S001_C001</code>
+        <span class="role STATEMENT">STATEMENT</span>
+        <span class="sec">Preamble</span>
+      </header>
+      <p>Privacy  Policy
+QuickBazaar Technologies Private Limited
+Effective Date: 30 August 2026
+Last Updated: 30 August 2026</p>
+      <div class="chips"><span class="chip">30 August 2026 <em>DATE</em></span><span class="chip">30 August 2026 <em>DATE</em></span></div>
+    </article>
+    <article class="card">
+      <header>
+        <code>S002_C003</code>
+        <span class="role STATEMENT">STATEMENT</span>
+        <span class="sec">1. Definitions and Interpretation</span>
+      </header>
+      <p>&quot;Applicable Law&quot; means all applicable laws, regulations, rules, directions, notifications
+and governmental requirements in force in India or elsewhere, including the Digital
+Personal Data Protection Act, 2023 (the &quot;DPDP Act&quot;), the Information Technology Act, 2000,
+and rules and regulations issued under them.</p>
+      <div class="chips"><span class="chip">regulations <em>LEGAL_DOCUMENT</em></span><span class="chip">rules <em>LEGAL_DOCUMENT</em></span><span class="chip">Personal Data <em>LEGAL_OBJECT</em></span><span class="chip">DPDP Act <em>LEGAL_DOCUMENT</em></span><span class="chip">rules <em>LEGAL_DOCUMENT</em></span><span class="chip">regulations <em>LEGAL_DOCUMENT</em></span></div>
+    </article>
+    <article class="card">
+      <header>
+        <code>S014_C001</code>
+        <span class="role STATEMENT">STATEMENT</span>
+        <span class="sec">12. Grievance Redressal and Complaints</span>
+      </header>
+      <p>QuickBazaar does not provide a dedicated privacy grievance officer, Data Protection
+Officer, complaint portal, telephone line, postal channel, email address or other
+grievance redressal mechanism for privacy-related complaints.</p>
+      <div class="chips"><span class="chip">complaint <em>LEGAL_OBJECT</em></span></div>
+    </article>
+    <article class="card">
+      <header>
+        <code>S019_C003</code>
+        <span class="role LIST_ITEM">LIST_ITEM</span>
+        <span class="sec">17. Indemnity and Limitation of Liability</span>
+      </header>
+      <p>18. Governing Law and JurisdictionThis Privacy Policy is governed by the laws of India. Subject to any mandatory jurisdiction conferred on an authority under Applicable Law, the courts at Bengaluru, Karnataka will have exclusive jurisdiction over disputes arising out of or relating to this Privacy Policy or the Processing of Personal Data. Nothing in this section limits QuickBazaar&#x27;s right to seek relief in any court or forum or to rely on any limitation, waiver, indemnity or exclusion set out in this Privacy Policy.</p>
+      <div class="chips"><span class="chip">authority <em>LEGAL_ACTOR</em></span><span class="chip">Personal Data <em>LEGAL_OBJECT</em></span><span class="chip">court <em>LEGAL_ACTOR</em></span></div>
+    </article>
+    <article class="card">
+      <header>
+        <code>S021_C003</code>
+        <span class="role HEADING">HEADING</span>
+        <span class="sec">20. Entire Understanding</span>
+      </header>
+      <p>End of Privacy Policy</p>
+      <div class="chips"><span class="muted">No entities in this clause</span></div>
+    </article>
+</main>
+</body>
+</html>

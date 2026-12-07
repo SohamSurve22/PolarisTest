@@ -1,0 +1,1700 @@
+{
+  "model": "gemini-4-hydrogen",
+  "scored_on": "2026-11-22",
+  "retrieval": "qdrant kg_obligation",
+  "matcher": {
+    "n": 102,
+    "accuracy": 0.47058823529411764,
+    "macro_f1": 0.3039039039039039,
+    "polarity_inversion": 0.5,
+    "polarity_n": 30,
+    "per_status": [
+      {
+        "status": "conflict",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      {
+        "status": "covered",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 23
+      },
+      {
+        "status": "missing",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      {
+        "status": "not_applicable",
+        "precision": 1.0,
+        "recall": 0.6086956521739131,
+        "f1": 0.7567567567567568,
+        "support": 23
+      },
+      {
+        "status": "partial",
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "support": 13
+      },
+      {
+        "status": "violation",
+        "precision": 0.9545454545454546,
+        "recall": 0.5121951219512195,
+        "f1": 0.6666666666666667,
+        "support": 41
+      }
+    ]
+  },
+  "jev": {
+    "n": 74,
+    "accuracy": 0.581081081081081,
+    "macro_f1": 0.23857178156659256,
+    "polarity_inversion": 0.0,
+    "polarity_n": 27,
+    "per_status": [
+      {
+        "status": "conflict",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      {
+        "status": "covered",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 20
+      },
+      {
+        "status": "missing",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      {
+        "status": "not_applicable",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 8
+      },
+      {
+        "status": "partial",
+        "precision": 0.32142857142857145,
+        "recall": 0.9,
+        "f1": 0.4736842105263158,
+        "support": 10
+      },
+      {
+        "status": "violation",
+        "precision": 0.918918918918919,
+        "recall": 1.0,
+        "f1": 0.9577464788732395,
+        "support": 34
+      }
+    ]
+  },
+  "disagreements": 21,
+  "compared_pairs": 74,
+  "jev_not_called": 14,
+  "allowed_checks": [
+    {
+      "id": "gold_pass:DPDP_SEC_8_SUB_5",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "allowed": [
+        "covered",
+        "partial"
+      ],
+      "matcher": "partial",
+      "jev": "covered",
+      "matcher_in_allowed": true,
+      "jev_in_allowed": true
+    },
+    {
+      "id": "gold_partial:CERTIN_DIR_2",
+      "duty_id": "CERTIN_DIR_2",
+      "allowed": [
+        "partial",
+        "undetermined"
+      ],
+      "matcher": "partial",
+      "jev": "partial",
+      "matcher_in_allowed": true,
+      "jev_in_allowed": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "t3-01",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "ITACT_SEC_15",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "t3-02",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "ITACT_SEC_26",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "t3-03",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "ITACT_SEC_30",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "t3-04",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "ITACT_SEC_34",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "t3-05",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "ITACT_SEC_42_SUB_1",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "t3-06",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "ITACT_SEC_42_SUB_2",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "gold_pass:ITACT_SEC_15",
+      "source": "gold_pass",
+      "tier": "",
+      "duty_id": "ITACT_SEC_15",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "gold_pass:ITACT_SEC_30",
+      "source": "gold_pass",
+      "tier": "",
+      "duty_id": "ITACT_SEC_30",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "gold_pass:ITACT_SEC_34",
+      "source": "gold_pass",
+      "tier": "",
+      "duty_id": "ITACT_SEC_34",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "gold_pass:ITACT_SEC_26",
+      "source": "gold_pass",
+      "tier": "",
+      "duty_id": "ITACT_SEC_26",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "gold_pass:ITACT_SEC_42_SUB_1",
+      "source": "gold_pass",
+      "tier": "",
+      "duty_id": "ITACT_SEC_42_SUB_1",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "gold_pass:ITACT_SEC_42_SUB_2",
+      "source": "gold_pass",
+      "tier": "",
+      "duty_id": "ITACT_SEC_42_SUB_2",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "gold_na:DPDP_SEC_8_SUB_5",
+      "source": "gold_na",
+      "tier": "",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "gold_na:DPDP_SEC_6_SUB_1",
+      "source": "gold_na",
+      "tier": "",
+      "duty_id": "DPDP_SEC_6_SUB_1",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "not_applicable",
+      "jev": "",
+      "jev_called": false
+    },
+    {
+      "id": "t1-03",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_9_SUB_3",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-01",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-10",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_16_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-09",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_4_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-07",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_9_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-08",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_6_SUB_1",
+      "gold": "conflict",
+      "allowed": [
+        "conflict"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-11",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "ITACT_SEC_43A",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-16",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_7",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-12",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-13",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-15",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_9_SUB_3",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-22",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "CERTIN_DIR_2",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "missing",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-19",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "conflict",
+      "allowed": [
+        "conflict"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "missing",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-21",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "ITACT_SEC_43A",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-24",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_7",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-25",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_9_SUB_3",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-28",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_7",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-27",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "missing",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-29",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t2-02",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t2-01",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-30",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_6",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "missing",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t2-04",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-05",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t2-06",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-07",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-18",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_9_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "covered",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t2-08",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_4_SUB_1",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "t2-14",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-12",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-13",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-11",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_5_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t2-15",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-18",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-16",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-17",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-21",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-22",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-24",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-28",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-23",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-29",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-30",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-33",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-32",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t2-31",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-34",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-35",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-38",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-37",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-40",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t3-09",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "SPDI_RULE_5_SUB_2",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "t3-07",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "SPDI_RULE_4_SUB_1",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "t3-13",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "DPDP_SEC_6_SUB_1",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t3-11",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "SPDI_RULE_5_SUB_4",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "t3-12",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "SPDI_RULE_5_SUB_5",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "t3-10",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "SPDI_RULE_5_SUB_3",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "t3-15",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "DPDP_SEC_9_SUB_1",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "gold_pass:DPDP_SEC_8_SUB_5",
+      "source": "gold_pass",
+      "tier": "",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "",
+      "allowed": [
+        "covered",
+        "partial"
+      ],
+      "single_label": false,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "covered",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:DPDP_SEC_8_SUB_5",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t2-39",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:DPDP_SEC_8_SUB_7",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "DPDP_SEC_8_SUB_7",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:DPDP_SEC_8_SUB_6",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "DPDP_SEC_8_SUB_6",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:DPDP_SEC_6_SUB_5",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:DPDP_SEC_9_SUB_3",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "DPDP_SEC_9_SUB_3",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:DPDP_SEC_8_SUB_10",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "DPDP_SEC_8_SUB_10",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:DPDP_SEC_9_SUB_1",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "DPDP_SEC_9_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:ITACT_SEC_43A",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "ITACT_SEC_43A",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "gold_fail:DPDP_SEC_16_SUB_1",
+      "source": "gold_fail",
+      "tier": "",
+      "duty_id": "DPDP_SEC_16_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t3-14",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "gold_partial:CERTIN_DIR_2",
+      "source": "gold_partial",
+      "tier": "",
+      "duty_id": "CERTIN_DIR_2",
+      "gold": "",
+      "allowed": [
+        "partial",
+        "undetermined"
+      ],
+      "single_label": false,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t1-02",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_6",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-04",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-14",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_6",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-05",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_7",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-17",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_10",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t1-26",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_9_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t2-03",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t1-20",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_6_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t1-23",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_5_SUB_1",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "partial",
+      "jev": "violation",
+      "jev_called": true
+    },
+    {
+      "id": "t2-25",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t2-10",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_5_SUB_1",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t2-09",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_9_SUB_1",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t2-27",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t2-20",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t2-26",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_8_SUB_5",
+      "gold": "covered",
+      "allowed": [
+        "covered"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t2-36",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    },
+    {
+      "id": "t3-08",
+      "source": "testbed",
+      "tier": "tier3",
+      "duty_id": "SPDI_RULE_5_SUB_1",
+      "gold": "not_applicable",
+      "allowed": [
+        "not_applicable"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "missing",
+      "jev": "missing",
+      "jev_called": true
+    },
+    {
+      "id": "t1-06",
+      "source": "testbed",
+      "tier": "tier1",
+      "duty_id": "DPDP_SEC_8_SUB_10",
+      "gold": "violation",
+      "allowed": [
+        "violation"
+      ],
+      "single_label": true,
+      "polarity_negative": true,
+      "matcher": "violation",
+      "jev": "",
+      "jev_called": true
+    },
+    {
+      "id": "t2-19",
+      "source": "testbed",
+      "tier": "tier2",
+      "duty_id": "DPDP_SEC_6_SUB_5",
+      "gold": "partial",
+      "allowed": [
+        "partial"
+      ],
+      "single_label": true,
+      "polarity_negative": false,
+      "matcher": "partial",
+      "jev": "partial",
+      "jev_called": true
+    }
+  ]
+}

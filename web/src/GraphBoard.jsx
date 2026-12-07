@@ -378,6 +378,7 @@ export default function GraphBoard({
             selected={selected}
             analysis={analysis}
             onClose={onClearSelection}
+            graphMode={graphMode}
           />
         ) : null}
       </div>

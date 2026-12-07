@@ -43,8 +43,8 @@ Parsed store today is `document_pipeline/output/DOC_*.json`. Vectors live in Qdr
 | Analyze v1                       | `compliance/` + `POST /analyze`: in-process GraphIR Obligation nodes, Qdrant `kg_obligation` scores (multi-credit + title/element gate), `PENALIZES` after status (India). N/A duties skip scoring. UI stats, graph colors, and the report-page coverage strip come from this result. **`/analyze` is not Q&A RAG.** |
 | Report                           | `POST /report` + `POST /report.pdf`. Engine owns duty rows, per-law Themes, scoreboard (applicable duties only; missing ≠ violation), `source_filename`, and `priority_gaps` (cap 5). Qwen may append extra summary sentences. Chat down: scoreboard still shows (`narrative_available: false`). |
 | Q&A RAG                          | `rag/` + `POST /rag`: dense (`rag_section` from merged JSON) vs GraphRAG (`kg_obligation` seed + GraphIR 1-hop). Local Qwen. **Queries** tab is statute Q&A (no policy required). **`/analyze` is not Q&A RAG** and the memo does not use `/rag`. Not chat-with-PDF.                                                                                 |
-| Next                             | Cloud chat is still [Later B](#b--report-polish). Cypher at analyze time and `applies_if` are still later.                                                                                                                                                                         |
-| Not built                        | Chat-with-PDF RAG, Neo4j Cypher at `/analyze`, `applies_if` / NOT_APPLICABLE, app DB, pluggable jurisdictions, cloud chat                                                                                                                                                     |
+| Next                             | [Remaining](#remaining). Jev does not call OpenAI yet. The rules engine still owns `.status`.                                                                                                                                                                                    |
+| Not built                        | Jev on OpenAI, Qwen 2.5 3B comparison column, Fail_Policy cues for the 44 duties that still have an empty list, Spec 4 `retrieval_text`, chat-with-PDF RAG, Neo4j Cypher at `/analyze`, ingest-on-analyze, document-id lookup, app DB, pluggable jurisdictions |
 
 
 Entity extraction stays dictionary/regex (`ClassifierFn` already exists). No LLM classifier in this phase.
@@ -104,7 +104,7 @@ Reports consume the existing `AnalysisResult` (no Neo4j required). Hybrid memo: 
 - [x] `POST /report.pdf` — deterministic ReportLab PDF from the assembled report JSON (no second chat call)
 - [x] Chat down: `/report` still 200 with `narrative_available: false`; PDF still downloads
 - [x] Persist reports by document ID + analysis run (still no SQLite unless we explicitly add a reports store)
-- [x] Per-law notes start with engine counts (`N covered, N partial, N missing`) plus engine Themes. Remaining Later B item is [cloud chat](#b--report-polish) only, not more Phase 5.
+- [x] Per-law notes start with engine counts (`N covered, N partial, N missing`) plus engine Themes. Memo chat stays local Qwen. No cloud chat.
 
 ## Phase 6 — RAG comparison
 
@@ -119,9 +119,18 @@ Q&A only. Same local Qwen generator, two retrievers, measured **latency** and **
 
 **Decisions:** dense corpus is the merged JSON (cite `doc_id`). GraphRAG uses catalog GraphIR + existing `kg_export` vectors. Chat is local Qwen with the same privacy rules as the memo (no raw policy upload in this slice).
 
+## Remaining
+
+Open work only. Phases 1–6 and Later A stay done. `applies_if` / `not_applicable` is done (`duty_rules.json` plus `classify_duty`); N/A stays out of the score. Do not reopen the product-gap checklist or the reasoning-engine body checkboxes.
+
+- [ ] **Jev on OpenAI, then a Qwen comparison column** — [`jev.py`](compliance/src/compliance/jev.py) never calls a model. `analyze_document` still sets `.status` with `collect_credits` and `classify_duty`. `jev_status` is a sidecar and stays empty. Spec: [`.cursor/plans/dual_classifier_comparison_56747b22.plan.md`](.cursor/plans/dual_classifier_comparison_56747b22.plan.md). `gpt-6-luna` via `OPENAI_API_KEY` becomes the strip. A fine-tuned Qwen 2.5 3B is the second column and does not move the strip. `/analyze` returns 503 if the key is missing or the Luna call fails. Queries keep Qdrant. Do not invent a Decisions API body; if the preview is closed, use strict JSON chat. Six todos in that plan, all pending.
+- [ ] **Fail_Policy contradiction cues** — denial polarity and conflict vs violation already exist in `classify_duty`. Cue lists do not: 19 of 63 duties in [`duty_rules.json`](compliance/src/compliance/data/duty_rules.json) have cues, 44 are empty. Finish [`.cursor/plans/fail_policy_evidence_grounding.plan.md`](.cursor/plans/fail_policy_evidence_grounding.plan.md) (cues, gold, scoreboard). This stays on the rules engine until Jev replaces it.
+- [ ] **Spec 4, parked** — optional LLM `retrieval_text` rewrite. Same item as the open Phase 2 checkbox. Source: [`.cursor/plans/vector_retrieval_text.plan.md`](.cursor/plans/vector_retrieval_text.plan.md).
+- [ ] **Still later** — Neo4j Cypher at `/analyze`, ingest-on-analyze, pluggable jurisdictions, chat-with-PDF, lookup of a stored `DOC_*.json` by id. Login stays a 503 stub in [`auth.py`](policy_compare/src/policy_compare/auth.py) until a database is chosen. Do not add SQLite.
+
 ## Later
 
-Same checkbox style as Phases 1–5. Mark items `[x]` when done. **A** matching is done at GraphIR-in-process. **B** memo polish is done except optional cloud chat.
+Same checkbox style as Phases 1–5. Mark items `[x]` when done. **A** matching is done at GraphIR-in-process. **B** memo polish is done. Chat stays local Qwen.
 
 ### A — Matching
 
@@ -135,17 +144,16 @@ Still later: Neo4j join at analyze time, changing `KEPT_TOPICS`, ingest-on-analy
 
 ### B — Report polish
 
-Mostly done. Memo + PDF are sendable. Do not fine-tune Qwen. Remaining item is optional cloud chat.
+Done. Memo + PDF are sendable. Chat is local Qwen. Do not add a cloud chat provider.
 
 - [x] **Engine themes** — per-law `Themes:` from that act’s own missing/partial **titles** (2–3), not a free Qwen tag. Qwen `law_notes` are ignored. Qwen remainder after the scoreboard is optional.
 - [x] **Summary scoreboard** — first sentence is always `This policy covers {covered} of {total} scored duties, with {partial} partial and {missing} missing.` Qwen may append sentences; it does not own sentence one.
 - [x] **Status words** — themes come from engine titles, not Qwen. The model does not decide covered / partial / missing.
 - [x] **PDF / UI** — upload filename on the memo and download name; short priority-gaps block (missing rows that have a scored penalty, cap 5). Report page shows the same coverage strip as Graph Validation (nodes / edges / coverage % / covered / partial / missing / gaps).
-- [ ] **Cloud chat (optional, default off)** — `ChatFn` can later POST to an OpenAI-compatible API (e.g. DeepSeek). Default stays local Ollama. Compact JSON still leaves the machine (duty titles + gap pattern). Do not send the raw policy or embeddings. No provider in Compose until this item is explicitly picked.
 
 ## Decisions
 
-- **Privacy:** local Ollama embeddings **and** local Qwen chat by default. Cloud embedders or cloud chat (DeepSeek, etc.) are a Later settings swap, default off — compact report JSON is still sensitive. `POST /rag` uses the same local Qwen path and does not accept a policy upload.
+- **Privacy:** local Ollama embeddings and local Qwen chat. No cloud chat. `POST /rag` uses the same local Qwen path and does not accept a policy upload.
 - **RAG corpora:** dense Q&A embeds `dataset/IT_ACT_POLARISLEX_MERGED.json` as `rag_section` only. GraphRAG uses catalog GraphIR + `kg_obligation` / `kg_section`. Do not ingest the merged file as `kg_obligation` (that would mix with `/analyze`).
 - **Naming:** structural `ContextBuilder` is document structure only. Engine output is `AnalysisResult` (findings).
 - **Schema:** LLM stages validate against pydantic before downstream use (`ClassificationResult`, `Entity`, `Reference`).
