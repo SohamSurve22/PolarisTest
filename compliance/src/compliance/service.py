@@ -1,4 +1,4 @@
-"""India/DPDP analysis: GraphIR duties classified by OpenAI Jev."""
+"""India/DPDP analysis: GraphIR duties classified by the rules engine."""
 
 from __future__ import annotations
 
@@ -15,14 +15,18 @@ from vectorization.sources import clause_from_entity
 from graph_builder.graph_ir import GraphIR
 
 from compliance.applicability import EntityProfile, apply_duty, default_entity_profile
-from compliance.jev import JevError
-from compliance.jev_wire import AppliedDuty, jev
+from compliance.classify import classify_duty
 from compliance.qwen import QwenError
 from compliance.qwen_wire import qwen
-from compliance.duty_rules import load_duty_rules, load_law_versions, resolve_duty_rule
+from compliance.duty_rules import (
+  load_duty_rules,
+  load_equivalence_clusters,
+  load_law_versions,
+  resolve_duty_rule,
+)
 from compliance.explain import explain_finding
 from compliance.graph_scope import ir_from_paths, obligation_nodes, penalties_for
-from compliance.matching import EvidenceBundle, PARTIAL_SCORE, actor_filtered_text, best_sentence
+from compliance.matching import PARTIAL_SCORE, actor_filtered_text, best_sentence, collect_credits, gather_evidence
 from compliance.jurisdictions import default_registry
 from compliance.models import (
   AnalysisResult,
@@ -52,7 +56,7 @@ SearchFn = Callable[[str], list[SearchHit]]
 
 
 class AnalyzeError(Exception):
-  """The authoritative Jev classifier is unavailable."""
+  """The statute search used by the engine is unavailable."""
 
 
 def default_search(query: str) -> list[SearchHit]:
@@ -107,9 +111,16 @@ def analyze_document(
     decision = apply_duty(rule, version, entity_profile)
     law_status = version.status if version is not None else ""
     decisions[node.id] = (decision, law_status, act, rule)
+  scored = [node for node in duties if decisions[node.id][0].applicable]
+  search_fn = search or default_search
   clauses = _policy_clauses(document)
-  clause_by_id = {clause.clause_id: clause for clause in clauses}
-  authoritative_jev = jev if jev_client is None else jev_client
+  scored_ids = {node.id for node in scored}
+  try:
+    credited = collect_credits(clauses, search_fn, scored_ids)
+  except ValueError:
+    raise
+  except Exception as exc:
+    raise AnalyzeError(str(exc)) from exc
   comparison_qwen = qwen if qwen_client is None else qwen_client
 
   obligations: list[ObligationFinding] = []
@@ -143,30 +154,12 @@ def analyze_document(
       row.reason = explain_finding(row)
       obligations.append(row)
       continue
-    try:
-      jev_block = _jev_block(
-        authoritative_jev, node, act, title, summary, rule, policy_clauses
-      )
-    except JevError as exc:
-      raise AnalyzeError(str(exc)) from exc
-    status = str(jev_block["status"])
-    confidence = float(jev_block.get("confidence") or 0.0)
-    jev_clause_ids = [str(item) for item in jev_block.get("clause_ids", [])]
-    matched = [
-      MatchedClause(
-        clause_id=cid,
-        section_title=clause_by_id[cid].section_title,
-        text=clause_by_id[cid].clause_text,
-      )
-      for cid in jev_clause_ids if cid in clause_by_id
-    ]
-    evidence = EvidenceBundle(
-      score=confidence,
-      matched_clauses=matched,
-      quality="HIGH" if matched else "NO_RELIABLE_MATCH",
-      has_credited_support=bool(matched),
+    evidence = gather_evidence(node.id, title, rule, clauses, credited.get(node.id, []))
+    status, confidence, elements = classify_duty(
+      applicable=True,
+      evidence=evidence,
+      rule=rule,
     )
-    elements = []
     qwen_block = _qwen_block(
       comparison_qwen, node, act, title, summary, rule, policy_clauses
     )
@@ -183,16 +176,14 @@ def analyze_document(
         status=status,
         confidence=confidence,
         elements=elements,
-        jev_status=str(jev_block.get("status") or ""),
-        jev_clause_ids=jev_clause_ids,
-        jev_reason=str(jev_block.get("reason") or ""),
-        jev_confidence=float(jev_block.get("confidence") or 0.0),
         qwen_status=str(qwen_block.get("status") or ""),
         qwen_clause_ids=[str(item) for item in qwen_block.get("clause_ids", [])],
         qwen_reason=str(qwen_block.get("reason") or ""),
         qwen_confidence=float(qwen_block.get("confidence") or 0.0),
       )
     )
+
+  _reconcile_equivalent_duties(obligations, decisions, clauses, credited)
 
   gaps = [
     GapFinding(
@@ -241,25 +232,84 @@ def analyze_document(
 
 
 
-def _jev_block(client, obligation, act, title, summary, rule, policy_clauses):
-    """Call Jev and normalize its fixed answer set."""
-    block = client.classify_applicable_duty(
-            obligation_id=obligation.id,
-            act=act,
-            title=title,
-            summary=summary,
-            requirement_elements=[{"id": e.id, "label": e.label} for e in rule.requirement_elements],
-            policy_clauses=policy_clauses,
+def _union_credited(
+  credited: dict[str, list[tuple[Clause, float]]],
+  obligation_ids: list[str],
+) -> list[tuple[Clause, float]]:
+  by_id: dict[str, tuple[Clause, float]] = {}
+  for oid in obligation_ids:
+    for clause, score in credited.get(oid, []):
+      prev = by_id.get(clause.clause_id)
+      if prev is None or score > prev[1]:
+        by_id[clause.clause_id] = (clause, score)
+  return list(by_id.values())
+
+
+def _reconcile_equivalent_duties(
+  obligations: list[ObligationFinding],
+  decisions: dict,
+  clauses: list[Clause],
+  credited: dict[str, list[tuple[Clause, float]]],
+) -> None:
+  index = {row.obligation_id: i for i, row in enumerate(obligations)}
+  for cluster in load_equivalence_clusters():
+    members = [
+      oid
+      for oid in cluster.obligation_ids
+      if oid in index and obligations[index[oid]].status != "not_applicable"
+    ]
+    if len(members) < 2:
+      continue
+    if len({obligations[index[oid]].status for oid in members}) <= 1:
+      continue
+    extra_cues: list[str] = []
+    for oid in members:
+      extra_cues.extend(decisions[oid][3].contradiction_cues)
+    union = _union_credited(credited, members)
+    rebuilt: list[ObligationFinding] = []
+    for oid in members:
+      row = obligations[index[oid]]
+      _decision, law_status, act, rule = decisions[oid]
+      evidence = gather_evidence(
+        oid,
+        row.title,
+        rule,
+        clauses,
+        union,
+        extra_cues=extra_cues,
+      )
+      status, confidence, elements = classify_duty(
+        applicable=True,
+        evidence=evidence,
+        rule=rule,
+      )
+      rebuilt.append(
+        _obligation_finding(
+          node_id=oid,
+          title=row.title,
+          summary=row.summary,
+          act=act,
+          law_status=law_status,
+          applicability_reason=row.applicability_reason,
+          rule=rule,
+          evidence=evidence,
+          status=status,
+          confidence=confidence,
+          elements=elements,
+          extra_cues=extra_cues,
         )
-    status = str(block.get("status") or "").strip().lower()
-    if status not in ObligationStatus.__args__:
-        status = "undetermined"
-    return {
-        "status": status,
-      "clause_ids": _clause_ids(block),
-        "reason": str(block.get("reason") or ""),
-      "confidence": _confidence(block),
-    }
+      )
+    if len({item.status for item in rebuilt}) > 1:
+      worst = max(rebuilt, key=lambda item: _ADVERSE_RANK.get(item.status, 0))
+      for item in rebuilt:
+        if item.status != worst.status:
+          item.status = worst.status
+          item.counter_evidence = worst.counter_evidence
+          item.matched_clauses = worst.matched_clauses
+          item.matched_clause_ids = worst.matched_clause_ids
+          item.reason = explain_finding(item)
+    for item in rebuilt:
+      obligations[index[item.obligation_id]] = item
 
 
 def _qwen_block(client, obligation, act, title, summary, rule, policy_clauses):

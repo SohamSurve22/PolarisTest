@@ -151,20 +151,15 @@ async def analyze(
   analysis_date: str = Form(""),
   roles: str = Form(""),
 ) -> dict:
-  if not os.environ.get("OPENAI_API_KEY"):
-    raise HTTPException(
-      status_code=503,
-      detail="Analysis classifier unavailable (OPENAI_API_KEY is required for Jev).",
-    )
   suffix, fmt, raw = await _read_upload(file)
   temp_path: Path | None = None
   try:
     outputs, temp_path = _parse_upload(raw, file.filename or "policy.txt", suffix, fmt)
     try:
       jurisdiction_spec = default_registry(_repo_root()).resolve(jurisdiction)
+      law_paths = _law_paths(jurisdiction)
     except ValueError as exc:
       raise HTTPException(status_code=400, detail=str(exc)) from exc
-    law_paths = law_paths_for(jurisdiction_spec)
     missing = [str(path) for path in law_paths if not path.is_file()]
     if missing or not law_paths:
       raise HTTPException(status_code=500, detail=f"Law graphs missing: {missing}")
@@ -224,7 +219,7 @@ async def analyze(
   except AnalyzeError as exc:
     raise HTTPException(
       status_code=503,
-      detail="Analysis classifier unavailable (OpenAI Jev is required).",
+      detail="Analysis search unavailable.",
     ) from exc
   except ValueError as exc:
     raise HTTPException(status_code=400, detail=str(exc)) from exc

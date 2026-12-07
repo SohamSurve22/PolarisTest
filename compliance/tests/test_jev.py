@@ -1,4 +1,4 @@
-"""Path B: fake Jev client, statuses unchanged, undetermined, no 503."""
+"""Path B stays off. The engine sets status, and a missing Jev client does not fail analysis."""
 
 from __future__ import annotations
 
@@ -92,7 +92,7 @@ def _rule() -> DutyRule:
     )
 
 
-def test_jev_status_is_sidecar_and_status_unchanged() -> None:
+def test_engine_status_ignores_jev() -> None:
     client = _FakeJevClient(status="covered", clause_ids=["S002_C001"])
     original = jev._client
     try:
@@ -102,13 +102,13 @@ def test_jev_status_is_sidecar_and_status_unchanged() -> None:
         jev._client = original
 
     row = next(r for r in result.obligations if r.obligation_id == "DPDP_SEC_8_SUB_5")
-    assert row.status == "partial"
-    assert row.jev_status == "covered"
-    assert row.jev_clause_ids == ["S002_C001"]
-    assert row.jev_confidence == 0.8
+    assert row.status == "missing"
+    assert row.jev_status == ""
+    assert row.jev_clause_ids == []
+    assert client.calls == []
 
 
-def test_jev_out_of_set_is_undetermined() -> None:
+def test_engine_status_ignores_out_of_set_jev() -> None:
     client = _FakeJevClient(status="bogus")
     original = jev._client
     try:
@@ -118,9 +118,9 @@ def test_jev_out_of_set_is_undetermined() -> None:
         jev._client = original
 
     row = next(r for r in result.obligations if r.obligation_id == "DPDP_SEC_8_SUB_5")
-    assert row.status == "partial"
-    assert row.jev_status == "undetermined"
-    assert row.jev_reason == "bad"
+    assert row.status == "missing"
+    assert row.jev_status == ""
+    assert client.calls == []
 
 
 def test_jev_error_does_not_503() -> None:
