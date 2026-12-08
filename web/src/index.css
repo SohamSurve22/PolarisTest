@@ -694,6 +694,8 @@ html[data-theme="light"] .tone-conflict {
   overflow-y: auto;
   overflow-x: hidden;
   background: var(--canvas);
+  padding-bottom: 32px;
+  scroll-padding-bottom: 32px;
 }
 
 .graph-column {
@@ -706,8 +708,8 @@ html[data-theme="light"] .tone-conflict {
 .board {
   position: relative;
   flex: none;
-  height: min(38vh, 440px);
-  min-height: 280px;
+  height: min(26vh, 280px);
+  min-height: 200px;
   display: flex;
   flex-direction: column;
   background: var(--canvas);
@@ -2481,8 +2483,8 @@ html[data-theme="light"] .nd-header {
   }
 
   .board {
-    min-height: 360px;
-    height: min(60vh, 640px);
+    min-height: 240px;
+    height: min(42vh, 360px);
   }
 }
 

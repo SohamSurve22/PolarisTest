@@ -379,8 +379,8 @@ export default function GraphBoard({
               fitViewOptions={{ padding: 0.18 }}
               minZoom={0.08}
               maxZoom={3}
-              zoomOnScroll={true}
-              preventScrolling={true}
+              zoomOnScroll={false}
+              preventScrolling={false}
               panOnScroll={false}
               onNodeClick={(_, node) => {
                 onSelect(node.data.raw);
